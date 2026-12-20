@@ -1,0 +1,48 @@
+# apl-consulting.com
+
+Site estático em francês, português e inglês, publicado pelo GitHub Pages a partir da branch `main`.
+
+**Fazer merge para `main` publica o site.** Todo o trabalho fica na branch `apl-v2` até haver autorização.
+
+## Organização
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `_src/site.json` | Domínio, email, idiomas e endereços das páginas |
+| `_src/content/fr.json`, `pt.json`, `en.json` | Todos os textos, com a mesma estrutura nas três línguas |
+| `_src/content/legal-data.json` | Dados legais. `null` significa por confirmar |
+| `_src/content/projects/` | Projetos reais, um ficheiro por projeto |
+| `_src/templates.mjs` | Estrutura HTML das páginas |
+| `_src/build.mjs` | Gerador, sem dependências |
+| `_src/tests/browser.py` | Validação num Chrome real |
+| `assets/` | CSS, JavaScript, tipo de letra e imagens |
+| `logo-apl-branco.png` | Logótipo original, intocado |
+
+As páginas HTML, `404.html`, `robots.txt` e `sitemap.xml` são geradas. Não as editar à mão.
+O GitHub Pages não publica pastas começadas por `_`, por isso `_src/` não fica no site.
+
+## Alterar o site
+
+```
+node _src/build.mjs              # gera as páginas
+node _src/build.mjs --check      # confirma que estão atualizadas
+python3 -m http.server 8000      # pré-visualização em http://localhost:8000
+```
+
+Os textos escrevem-se com apóstrofo simples. O gerador converte-o em tipográfico e trata os espaços do francês.
+Travessões e emojis fazem falhar a geração.
+
+## Adicionar um projeto
+
+Sem projetos publicados não existe página, ligação no menu nem entrada no sitemap. Ver `_src/content/projects/README.md`.
+
+## Antes de publicar
+
+1. Preencher `_src/content/legal-data.json`. Usar `false` no que não se aplica.
+2. `node _src/build.mjs --release` não pode dar erros.
+3. `python3 _src/tests/browser.py --axe caminho/axe.min.js` tem de passar.
+4. Confirmar no domínio real o `robots.txt`, o HTML servido e o email, porque pode existir um serviço intermédio que os altere.
+5. Obter autorização expressa para o merge.
+
+`CNAME`, DNS e serviços de email não fazem parte deste processo e não devem ser alterados.
+O tipo de letra Archivo tem licença SIL OFL 1.1 (`assets/archivo-OFL.txt`).

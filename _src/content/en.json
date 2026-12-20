@@ -1,0 +1,54 @@
+{
+  "nav": { "label": "Main navigation", "languages": "Language", "skip": "Skip to content", "services": "Services", "projects": "Projects", "about": "Who it's for", "contact": "Contact", "homeLink": "APL Consulting, home page", "legalNav": "Legal information" },
+  "home": {
+    "title": "APL Consulting | Digital systems and automation for business",
+    "description": "Technical consulting, system integration, custom development and remote support for businesses, based in Provence-Alpes-Côte d'Azur, France.",
+    "h1": "We connect your business systems and automate repetitive work.",
+    "lead": "Technical consulting, custom development and remote support, based in Provence-Alpes-Côte d'Azur, France.",
+    "write": "Send an email",
+    "see": "See our services",
+    "flow": {
+      "title": "Example: the same order, before and after",
+      "manual": { "title": "By hand", "text": "One person retypes the same data into every tool.", "steps": ["Read the email", "Copy to spreadsheet", "Retype in back office", "Notify the customer"] },
+      "linked": { "title": "Integrated", "text": "One person confirms. The system carries out the three steps in blue.", "steps": ["Confirm the order", "Spreadsheet updated", "Back office updated", "Customer notified"] }
+    },
+    "services": {
+      "title": "Services",
+      "items": [
+        { "title": "Technical consulting", "text": "We review the systems you already use, help you choose the right technology and define the architecture and implementation plan." },
+        { "title": "Implementation", "text": "We build custom software, connect systems, migrate data and train the teams who will use them." },
+        { "title": "Remote support", "text": "We fix technical problems remotely and carry out preventive maintenance on your systems." }
+      ]
+    },
+    "about": { "title": "For businesses whose tools do not talk to each other.", "text": "The work starts with a review of your existing systems and continues through to training your teams. We work in English, French and Portuguese." },
+    "contact": { "title": "Tell us about your project", "text": "In a few lines, describe what you do by hand today and the tools you use." }
+  },
+  "copy": { "button": "Copy address", "ok": "Address copied.", "fail": "Copying did not work. The address is selected so you can copy it yourself.", "dialogTitle": "Did your email app not open?", "dialogText": "Copy the address and write to us from your usual email.", "close": "Close" },
+  "projects": { "title": "Projects", "pageTitle": "Projects | APL Consulting", "description": "Projects, applications and case studies by APL Consulting.", "all": "All projects", "types": { "client": "Client project", "application": "Application", "case-study": "Case study" }, "context": "Context", "work": "Work carried out", "result": "Result", "client": "Client", "year": "Year", "technologies": "Technologies", "link": "View the project" },
+  "pending": "To be confirmed",
+  "legal": {
+    "title": "Legal notice", "description": "Publisher and hosting details for apl-consulting.com.",
+    "sections": [
+      { "title": "Publisher", "rows": [["Name or company name", "{editor}"], ["Legal form", "{form}"], ["Share capital", "{capital}"], ["Address", "{address}"], ["Email", "{email}"], ["Phone", "{phone}"], ["Registration number", "{registration}"], ["VAT number", "{vat}"], ["Publication director", "{director}"]] },
+      { "title": "Hosting", "rows": [["Service", "GitHub Pages"], ["Company", "GitHub, Inc."], ["Address", "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States"], ["Phone", "{hostPhone}"]] }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy", "description": "What personal data is processed on apl-consulting.com and how to exercise your rights.",
+    "sections": [
+      { "title": "What this site does not do", "text": ["The site has no forms, user accounts, cookies or audience measurement tools."] },
+      { "title": "When you write to us", "text": ["We receive your email address and the information you choose to include in your message. We use them to reply to you."], "rows": [["Data controller", "{editor}"], ["Legal basis", "{legalBasis}"], ["Retention period", "{retention}"], ["Email provider", "{mailProvider}"]] },
+      { "title": "When you visit the site", "text": ["The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security purposes, as stated in its [documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). The processing of that data is described in the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)."], "rows": [["Transfer outside the EU", "{hostTransfer}"], ["Intermediate network service", "{intermediary}"]] },
+      { "title": "Your rights", "text": ["You can ask to access, correct or erase your data, to restrict its processing, or object to it, by writing to {email}.", "You can also lodge a complaint with the French data protection authority, the [CNIL](https://www.cnil.fr/)."] }
+    ]
+  },
+  "terms": {
+    "title": "Terms of use", "description": "Terms that apply when you use the apl-consulting.com website.",
+    "sections": [
+      { "title": "Purpose of the site", "text": ["This site presents the services of APL Consulting. You cannot buy, order or create an account on it.", "Service descriptions are for information only and are not a contractual offer."] },
+      { "title": "Content", "rows": [["Owner of the text, logo and code", "{contentOwner}"], ["Typeface", "Archivo, under the SIL Open Font License 1.1"]] },
+      { "title": "External links", "text": ["The site links to third-party pages, which have their own terms."] },
+      { "title": "Applicable law", "rows": [["Applicable law", "{law}"]] }
+    ]
+  }
+}

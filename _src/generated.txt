@@ -1,0 +1,15 @@
+404.html
+conditions-utilisation/index.html
+confidentialite/index.html
+en/index.html
+en/legal-notice/index.html
+en/privacy/index.html
+en/terms/index.html
+index.html
+mentions-legales/index.html
+pt/index.html
+pt/informacao-legal/index.html
+pt/privacidade/index.html
+pt/termos/index.html
+robots.txt
+sitemap.xml

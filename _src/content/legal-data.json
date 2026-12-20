@@ -1,0 +1,19 @@
+{
+  "_ajuda": "null = por confirmar (impede a validação --release). false = não aplicável (a linha não aparece). Texto = valor confirmado. Se o valor mudar com o idioma, usar {\"fr\": \"\", \"pt\": \"\", \"en\": \"\"}.",
+  "editor": null,
+  "form": null,
+  "capital": null,
+  "address": null,
+  "phone": null,
+  "registration": null,
+  "vat": null,
+  "director": null,
+  "hostPhone": null,
+  "mailProvider": null,
+  "legalBasis": null,
+  "retention": null,
+  "hostTransfer": null,
+  "intermediary": null,
+  "contentOwner": null,
+  "law": null
+}

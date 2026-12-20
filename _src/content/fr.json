@@ -1,0 +1,54 @@
+{
+  "nav": { "label": "Navigation principale", "languages": "Langue", "skip": "Aller au contenu", "services": "Services", "projects": "Projets", "about": "Pour qui", "contact": "Contact", "homeLink": "APL Consulting, page d'accueil", "legalNav": "Informations légales" },
+  "home": {
+    "title": "APL Consulting | Systèmes numériques et automatisation",
+    "description": "Conseil technique, intégration de systèmes, développement sur mesure et support à distance pour les entreprises, en Provence-Alpes-Côte d'Azur.",
+    "h1": "Nous relions les systèmes de votre entreprise et automatisons les tâches répétitives.",
+    "lead": "Conseil technique, développement sur mesure et support à distance, depuis la région Provence-Alpes-Côte d'Azur.",
+    "write": "Écrire un e-mail",
+    "see": "Voir les services",
+    "flow": {
+      "title": "Exemple : la même commande, avant et après",
+      "manual": { "title": "À la main", "text": "Une personne ressaisit les mêmes données dans chaque outil.", "steps": ["Lire l'e-mail", "Copier dans le tableur", "Ressaisir en gestion", "Prévenir le client"] },
+      "linked": { "title": "Avec intégration", "text": "Une personne valide. Le système réalise les trois étapes en bleu.", "steps": ["Valider la commande", "Tableur à jour", "Gestion à jour", "Client prévenu"] }
+    },
+    "services": {
+      "title": "Services",
+      "items": [
+        { "title": "Conseil technique", "text": "Nous analysons vos systèmes actuels, choisissons avec vous les technologies adaptées et définissons l'architecture et le plan de mise en œuvre." },
+        { "title": "Mise en œuvre", "text": "Nous développons sur mesure, relions vos systèmes, migrons vos données et formons les équipes qui les utiliseront." },
+        { "title": "Support à distance", "text": "Nous résolvons les problèmes techniques à distance et assurons la maintenance préventive des systèmes." }
+      ]
+    },
+    "about": { "title": "Pour les entreprises dont les outils ne communiquent pas entre eux.", "text": "Le travail commence par l'analyse des systèmes existants et va jusqu'à la formation des équipes. Nous travaillons en français, en portugais et en anglais." },
+    "contact": { "title": "Parlez-nous de votre projet", "text": "Décrivez en quelques lignes ce que vous faites aujourd'hui à la main et les outils que vous utilisez." }
+  },
+  "copy": { "button": "Copier l'adresse", "ok": "Adresse copiée.", "fail": "La copie n'a pas fonctionné. L'adresse est sélectionnée pour que vous puissiez la copier vous-même.", "dialogTitle": "Votre messagerie ne s'est pas ouverte ?", "dialogText": "Copiez l'adresse et écrivez-nous depuis votre messagerie habituelle.", "close": "Fermer" },
+  "projects": { "title": "Projets", "pageTitle": "Projets | APL Consulting", "description": "Projets, applications et études de cas d'APL Consulting.", "all": "Tous les projets", "types": { "client": "Projet client", "application": "Application", "case-study": "Étude de cas" }, "context": "Contexte", "work": "Travail réalisé", "result": "Résultat", "client": "Client", "year": "Année", "technologies": "Technologies", "link": "Voir le projet" },
+  "pending": "À confirmer",
+  "legal": {
+    "title": "Mentions légales", "description": "Identification de l'éditeur et de l'hébergeur du site apl-consulting.com.",
+    "sections": [
+      { "title": "Éditeur du site", "rows": [["Nom ou dénomination", "{editor}"], ["Forme juridique", "{form}"], ["Capital social", "{capital}"], ["Adresse", "{address}"], ["E-mail", "{email}"], ["Téléphone", "{phone}"], ["Numéro d'immatriculation", "{registration}"], ["Numéro de TVA", "{vat}"], ["Directeur de la publication", "{director}"]] },
+      { "title": "Hébergeur", "rows": [["Service", "GitHub Pages"], ["Société", "GitHub, Inc."], ["Adresse", "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"], ["Téléphone", "{hostPhone}"]] }
+    ]
+  },
+  "privacy": {
+    "title": "Confidentialité", "description": "Quelles données personnelles sont traitées sur le site apl-consulting.com et comment exercer vos droits.",
+    "sections": [
+      { "title": "Ce que ce site ne fait pas", "text": ["Le site ne comporte ni formulaire, ni compte utilisateur, ni cookie, ni outil de mesure d'audience."] },
+      { "title": "Lorsque vous nous écrivez", "text": ["Nous recevons votre adresse e-mail et les informations que vous choisissez d'indiquer dans votre message. Nous les utilisons pour vous répondre."], "rows": [["Responsable du traitement", "{editor}"], ["Base légale", "{legalBasis}"], ["Durée de conservation", "{retention}"], ["Fournisseur de messagerie", "{mailProvider}"]] },
+      { "title": "Lorsque vous visitez le site", "text": ["Le site est hébergé par GitHub Pages. GitHub enregistre l'adresse IP des visiteurs pour des raisons de sécurité, comme l'indique sa [documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). Le traitement de ces données est décrit dans la [déclaration de confidentialité de GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)."], "rows": [["Transfert hors de l'UE", "{hostTransfer}"], ["Service réseau intermédiaire", "{intermediary}"]] },
+      { "title": "Vos droits", "text": ["Vous pouvez demander l'accès à vos données, leur rectification ou leur effacement, la limitation du traitement, ou vous y opposer, en écrivant à {email}.", "Vous pouvez également adresser une réclamation à la [CNIL](https://www.cnil.fr/)."] }
+    ]
+  },
+  "terms": {
+    "title": "Conditions d'utilisation", "description": "Conditions d'utilisation du site apl-consulting.com.",
+    "sections": [
+      { "title": "Objet du site", "text": ["Ce site présente les services d'APL Consulting. Il ne permet ni d'acheter, ni de commander, ni de créer un compte.", "Les descriptions des services sont informatives et ne constituent pas une offre contractuelle."] },
+      { "title": "Contenus", "rows": [["Titulaire des textes, du logo et du code", "{contentOwner}"], ["Police de caractères", "Archivo, sous licence SIL Open Font License 1.1"]] },
+      { "title": "Liens externes", "text": ["Le site contient des liens vers des pages de tiers, qui ont leurs propres conditions."] },
+      { "title": "Droit applicable", "rows": [["Droit applicable", "{law}"]] }
+    ]
+  }
+}
