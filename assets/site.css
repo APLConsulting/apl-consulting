@@ -132,6 +132,7 @@ dialog h2{font-size:2.5rem}
 dialog p{margin-top:12px}
 dialog .endereco{font-size:clamp(1.75rem,9vw,3.25rem);margin:18px 0}
 
+@media (max-width:400px){.documentos table{font-size:1rem}.documentos th,.documentos td{padding-right:4px}}
 @media (min-width:640px){
   .ficha{grid-template-columns:minmax(0,14em) minmax(0,1fr)}
   .ficha dd{margin-bottom:8px}
