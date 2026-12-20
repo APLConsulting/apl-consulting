@@ -42,7 +42,7 @@ tmp = pathlib.Path(tempfile.mkdtemp())
 tri = lambda s: {'fr': s, 'pt': s, 'en': s}
 fixture = {'published': True, 'slug': 'teste', 'type': 'application', 'year': 2026, 'title': tri('Projeto de teste'), 'summary': tri('Resumo de teste.'),
            'context': tri('Texto.'), 'work': tri(['Um.', 'Dois.']), 'technologies': ['C#'], 'rightsConfirmed': True, 'verified': {'by': 'teste', 'date': '2026-01-01'}}
-for name, change in {'ok': {}, 'rascunho': {'published': False}, 'sem-autorizacao': {'rightsConfirmed': False}, 'sem-verificacao': {'verified': None}}.items():
+for name, change in {'ok': {}, 'rascunho': {'published': False}, 'sem-autorizacao': {'rightsConfirmed': False}, 'sem-verificacao': {'verified': None}, 'sem-revisao': {'images': [{'src': '/assets/logo.webp', 'width': 1, 'height': 1, 'alt': tri('x')}]}}.items():
     d = tmp / f'p-{name}'; d.mkdir(); (d / 'teste.json').write_text(json.dumps({**fixture, **change}))
 code, log = build(tmp / 'site'); check(code == 0, 'gera sem projetos', log)
 check(not (tmp / 'site/projets').exists() and 'projets' not in (tmp / 'site/index.html').read_text(), 'sem projetos não há página nem ligação')
@@ -50,6 +50,8 @@ code, log = build(tmp / 'com', '--projects', str(tmp / 'p-ok')); check(code == 0
 code, _ = build(tmp / 'x1', '--projects', str(tmp / 'p-rascunho')); check(code == 0 and not (tmp / 'x1/projets').exists(), 'rascunho não é publicado')
 check(build(tmp / 'x2', '--projects', str(tmp / 'p-sem-autorizacao'))[0] != 0, 'projeto sem direitos confirmados é recusado')
 check(build(tmp / 'x3', '--projects', str(tmp / 'p-sem-verificacao'))[0] != 0, 'projeto sem verificação é recusado')
+
+check(build(tmp / 'x4', '--projects', str(tmp / 'p-sem-revisao'))[0] != 0, 'capturas não revistas são recusadas')
 
 site = json.loads((ROOT / '_src/site.json').read_text())
 R = site['routes']; pages = [R[k][l] for k in ('home', 'legal', 'privacy', 'terms') for l in site['languages']]
@@ -67,7 +69,7 @@ with sync_playwright() as p:
     pg.on('requestfailed', lambda r: None if r.url.startswith('mailto:') else noise.append(f'falhou {r.url}'))
     external = set(); pg.on('request', lambda r: None if r.url.startswith(('http://localhost', 'mailto:', 'data:')) else external.add(r.url))
     OVER = '''() => { const w = document.documentElement.clientWidth;
-      const out = [...document.querySelectorAll('body *')].filter(e => e.checkVisibility() && !e.matches('.saltar')).filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > w + 1 || r.left < -1 || (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' && !e.matches('svg,svg *'))) });
+      const out = [...document.querySelectorAll('body *')].filter(e => e.checkVisibility() && !e.matches('.saltar,svg *')).filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > w + 1 || r.left < -1 || (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' && !e.matches('svg'))) });
       return [document.documentElement.scrollWidth - w, out.slice(0, 4).map(e => e.tagName + '.' + e.className + ' ' + e.textContent.trim().slice(0, 30))] }'''
     bad = []
     for origin, paths in ((base, pages + ['/nao-existe']), (withp, ['/', '/pt/projetos/', '/pt/projetos/teste/'])):
@@ -99,6 +101,10 @@ with sync_playwright() as p:
                 elif h.startswith('mailto:'): check(h == f'mailto:{EMAIL}', f'mailto {path}', h)
             for target in site['languages']:
                 pg.goto(base + path); pg.click(f'.idiomas a[hreflang={target}]'); check(pg.url == base + R[k][target], f'mudar de {path} para {target}', pg.url)
+    # O axe não decide textos junto de SVG: mede-se a cor contra o fundo opaco mais próximo.
+    RATIO = '''s => { const e = document.querySelector(s), c = v => v.match(/[\\d.]+/g).map(Number), l = v => { const [r, g, b] = c(v).map(x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b };
+      let p = e, bg; do { bg = getComputedStyle(p).backgroundColor; p = p.parentElement } while (p && c(bg)[3] === 0); if (c(bg)[3] === 0) bg = 'rgb(255,255,255)';
+      const st = getComputedStyle(e), a = l(e instanceof SVGElement ? st.fill : st.color), b = l(bg); return [s, (Math.max(a, b) + .05) / (Math.min(a, b) + .05)] }'''
     if a.axe:
         src = pathlib.Path(a.axe).read_text()
         for w in (360, 1440):
@@ -107,7 +113,8 @@ with sync_playwright() as p:
                 pg.goto(origin + path); pg.evaluate(src); res = pg.evaluate('axe.run()')
                 check(not res['violations'], f'axe {path} a {w}', [(v['id'], [n['target'] for n in v['nodes']][:3]) for v in res['violations']])
                 und = [n for v in res['incomplete'] if v['id'] == 'color-contrast' for n in v['nodes']]
-                check(not und, f'contraste determinável {path} a {w}', [(n['target'], n['any'][0]['message']) for n in und][:3])
+                low = [x for x in (pg.evaluate(RATIO, n['target'][0]) for n in und) if x[1] < 4.5]
+                check(not low, f'contraste dos textos sobrepostos a desenhos {path} a {w}', low[:3])
         pg.goto(base + '/pt/'); pg.evaluate("document.querySelector('dialog').showModal()"); pg.evaluate(src)
         check(not pg.evaluate('axe.run("dialog")')['violations'], 'axe no diálogo')
     noise[:] = [n for n in noise if '404' not in n]
@@ -123,6 +130,17 @@ with sync_playwright() as p:
         check(all(o[2] for o in order), f'foco dentro do ecrã a {w}', [o for o in order if not o[2]])
         check(all(o[3] >= 24 for o in order), f'alvos de toque a {w}', [o for o in order if o[3] < 24])
     pg.goto(base + '/pt/'); pg.keyboard.press('Tab'); pg.keyboard.press('Enter'); check(pg.evaluate('document.activeElement.id') == 'conteudo', 'saltar para o conteúdo')
+    # Desenhos
+    ang = lambda g: round(g.evaluate("parseFloat(document.querySelector('[data-cruz]').getAttribute('transform').slice(7))"), 1)
+    pg.goto(base + '/pt/'); seq = [ang(pg)]
+    for _ in range(3): pg.click('[data-avancar]'); seq.append(ang(pg))
+    check(seq == [30, 90, 150, 210], 'cada passo avança exatamente 60 graus', seq)
+    for s in ('analise', 'manutencao', 'desenvolvimento'):
+        pg.focus(f'[data-estado={s}]'); pg.keyboard.press('Enter')
+        check(pg.get_attribute('[data-sistema]', 'data-sistema') == s and pg.eval_on_selector_all('[aria-pressed=true]', 'e => e.map(x => x.dataset.estado)') == [s], f'desenho muda para {s}')
+    mv = b.new_context(viewport={'width': 1440, 'height': 900}).new_page(); mv.goto(base + '/pt/'); mv.wait_for_timeout(4200)
+    check(ang(mv) == 90, 'o mecanismo dá um só passo ao abrir e para', ang(mv)); mv.wait_for_timeout(1500); check(ang(mv) == 90, 'sem movimento contínuo')
+    mv.close()
     # Contacto
     for l in site['languages']:
         t = json.loads((ROOT / f'_src/content/{l}.json').read_text())['copy']; norm = lambda s: s.replace('’', "'").replace('\u00a0', ' ')

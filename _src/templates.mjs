@@ -1,5 +1,7 @@
 // Modelos de página. Cada função devolve HTML; nenhum texto visível é escrito aqui.
 
+import { grafico, mecanismo, sistema } from './desenhos.mjs';
+
 const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Apóstrofo tipográfico e espaço inseparável antes da pontuação dupla em francês.
@@ -28,7 +30,7 @@ export function layout(c, page) {
 ${page.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${abs(page.paths[lang])}">
 ${alternates}
 <link rel="alternate" hreflang="x-default" href="${abs(page.paths[site.languages[0]])}">
-<meta name="theme-color" content="#131619">
+<meta name="theme-color" content="#121518">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="APL Consulting">
 <meta property="og:locale" content="${{ fr: 'fr_FR', pt: 'pt_PT', en: 'en_GB' }[lang]}">
@@ -42,15 +44,15 @@ ${alternates}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${u('/favicon.ico')}" sizes="48x48">
 <link rel="apple-touch-icon" href="${u('/assets/apple-touch-icon.png')}">
-<link rel="preload" href="${u('/assets/archivo.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${u('/assets/hubot-sans.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${u('/assets/site.css')}?v=${c.version}">
-<script src="${u('/assets/site.js')}?v=${c.version}" defer></script>${jsonld}
+<script src="${u('/assets/site.js')}?v=${c.version}" defer></script>${isHome ? `\n<script type="module" src="${u('/assets/desenhos.js')}?v=${c.version}"></script>` : ''}${jsonld}
 </head>
 <body>
 <a class="saltar" href="#conteudo">${x(t.nav.skip)}</a>
 <div class="escuro">
 <header class="topo wrap">
-<a class="marca" href="${u(home)}" aria-label="${x(t.nav.homeLink)}"><img src="${u('/assets/logo.webp')}" width="148" height="80" alt=""></a>
+<a class="marca" href="${u(home)}" aria-label="${x(t.nav.homeLink)}"><img src="${u('/assets/logo.webp')}" width="222" height="120" alt=""></a>
 <nav class="menu" aria-label="${x(t.nav.label)}">
 <a href="${anchor('skills')}">${x(t.nav.skills)}</a>
 ${projects.length ? `<a href="${u(site.routes.projects[lang])}">${x(t.nav.projects)}</a>\n` : ''}<a href="${anchor('about')}">${x(t.nav.about)}</a>
@@ -66,7 +68,7 @@ ${page.body}
 </main>
 <footer class="escuro">
 <div class="rodape wrap">
-<p>APL Consulting</p>
+<img src="${u('/assets/logo.webp')}" width="307" height="166" alt="APL Consulting" loading="lazy">
 <nav aria-label="${x(t.nav.legalNav)}"><ul>
 ${['legal', 'privacy', 'terms'].map((k) => `<li><a href="${u(site.routes[k][lang])}"${page.id === k ? ' aria-current="page"' : ''}>${x(t[k].title)}</a></li>`).join('\n')}
 </ul></nav>
@@ -80,8 +82,10 @@ ${['legal', 'privacy', 'terms'].map((k) => `<li><a href="${u(site.routes[k][lang
 const COPY_ICON = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6h10v10H6z"/><path d="M12 3.5V2H2v10h1.5"/></svg>';
 const copyButton = (t, x, cls) => `<button type="button" class="botao ${cls}" data-copiar data-ok="${x(t.copy.ok)}" data-falha="${x(t.copy.fail)}" hidden>${COPY_ICON}${x(t.copy.button)}</button>`;
 
-const projectList = (c, list, level) => `<ul class="lista">
-${list.map((p) => `<li><h${level}><a href="${c.u(c.projectPath(p, c.lang))}">${typeset(p.title[c.lang], c.lang)}</a></h${level}><p>${typeset(p.summary[c.lang], c.lang)}</p></li>`).join('\n')}
+const figure = (c, i, sizes = '') => `<figure><img src="${c.u(i.src)}" width="${i.width}" height="${i.height}" alt="${typeset(i.alt[c.lang], c.lang)}" loading="lazy"${sizes}>${i.caption ? `<figcaption>${typeset(i.caption[c.lang], c.lang)}</figcaption>` : ''}</figure>`;
+
+const projectList = (c, list, level) => `<ul class="obras">
+${list.map((p) => `<li>${p.images?.[0] ? `<a class="capa" href="${c.u(c.projectPath(p, c.lang))}" tabindex="-1" aria-hidden="true"><img src="${c.u(p.images[0].src)}" width="${p.images[0].width}" height="${p.images[0].height}" alt="" loading="lazy"></a>` : ''}<div><h${level}><a href="${c.u(c.projectPath(p, c.lang))}">${typeset(p.title[c.lang], c.lang)}</a></h${level}><p>${typeset(p.summary[c.lang], c.lang)}</p><p class="tipo">${typeset(c.t.projects.types[p.type], c.lang)}${p.year ? `, ${p.year}` : ''}</p></div></li>`).join('\n')}
 </ul>`;
 
 export function home(c) {
@@ -89,51 +93,42 @@ export function home(c) {
   const x = (s) => typeset(s, lang);
   const h = t.home;
   const mail = `href="mailto:${site.email}" data-mail`;
-  const lane = (l, auto) => `<div class="via eixo">
-<div class="a"><h3>${x(l.title)}</h3><p>${x(l.text)}</p></div>
-<ol class="passos b">
-${l.steps.map((s, i) => `<li${auto && i ? ' class="auto"' : ''}>${x(s)}</li>`).join('\n')}
-</ol>
-</div>`;
+  const estados = ['analise', 'desenvolvimento', 'manutencao'];
   return {
     title: h.title,
     description: h.description,
-    body: `<div class="escuro">
-<section class="abertura wrap">
+    body: `<section class="abertura escuro"><div class="wrap">
+<div class="mensagem">
 <h1>${x(h.h1)}</h1>
-<div class="eixo"><div class="b">
 <p class="lead">${x(h.lead)}</p>
-<div class="acoes"><a class="botao botao-azul" href="#skills">${x(h.see)}</a></div>
-</div></div>
-</section>
-<section class="percurso wrap" aria-labelledby="percurso">
-<h2 id="percurso">${x(h.flow.title)}</h2>
-${lane(h.flow.manual, false)}
-${lane(h.flow.linked, true)}
-</section>
+<p><a class="seguir" href="#skills">${x(h.see)}</a></p>
 </div>
-<section class="seccao wrap eixo" id="skills">
-<h2 class="a">${x(h.skills.title)}</h2>
-<ul class="lista b">
-${h.skills.items.map((s) => `<li><h3>${x(s.title)}</h3><p>${x(s.text)}</p></li>`).join('\n')}
+<figure class="peca">
+${mecanismo(x(h.mechanism.label))}
+<figcaption><strong>${x(h.mechanism.name)}</strong><span>${x(h.mechanism.text)}</span><button type="button" class="botao" data-avancar hidden>${x(h.mechanism.step)}</button></figcaption>
+</figure>
+</div></section>
+<section class="competencias wrap" id="skills">
+<h2>${x(h.skills.title)}</h2>
+<div class="vista">${sistema(h.system.layers.map(x), x(h.system.label))}</div>
+<ul class="operacoes">
+${h.skills.items.map((s, i) => `<li><h3><button type="button" data-estado="${estados[i]}" aria-pressed="${i === 1}" disabled>${x(s.title)}</button></h3><p>${x(s.text)}</p><p class="legenda">${x(s.drawing)}</p></li>`).join('\n')}
 </ul>
 </section>
-${projects.length ? `<section class="seccao wrap eixo" id="projects">
-<h2 class="a">${x(t.projects.title)}</h2>
-<div class="b">${projectList(c, projects.slice(0, 3), 3)}${projects.length > 3 ? `\n<p><a href="${c.u(site.routes.projects[lang])}">${x(t.projects.all)}</a></p>` : ''}</div>
-</section>
-` : ''}<section class="tese" id="about"><div class="seccao wrap">
-<h2>${x(h.about.title)}</h2>
-<div class="eixo"><p class="b">${x(h.about.text)}</p></div>
+${projects.length ? `<section class="projetos" id="projects"><div class="wrap">
+<h2>${x(t.projects.title)}</h2>
+${projectList(c, projects.slice(0, 3), 3)}${projects.length > 3 ? `\n<p><a href="${c.u(site.routes.projects[lang])}">${x(t.projects.all)}</a></p>` : ''}
 </div></section>
-<section class="contacto" id="contact"><div class="seccao wrap eixo">
-<h2 class="a">${x(h.contact.title)}</h2>
-<div class="b" data-contacto>
-<p class="texto">${x(h.contact.text)}</p>
+` : ''}<section class="sobre" id="about">
+<div class="wrap"><h2>${x(h.about.title)}</h2><p>${x(h.about.text)}</p></div>
+<figure>${grafico(x(h.graph.label))}<figcaption class="wrap">${x(h.graph.text)}</figcaption></figure>
+</section>
+<section class="contacto" id="contact"><div class="wrap" data-contacto>
+<h2>${x(h.contact.title)}</h2>
+<div><p>${x(h.contact.text)}</p>
 <span class="endereco">${site.email}</span>
-<div class="acoes"><a class="botao botao-branco" ${mail}>${x(t.copy.write)}</a>${copyButton(t, x, 'botao-linha')}</div>
-<p class="estado" role="status"></p>
-</div>
+<div class="acoes"><a class="botao botao-azul" ${mail}>${x(t.copy.write)}</a>${copyButton(t, x, 'botao-linha')}</div>
+<p class="estado" role="status"></p></div>
 </div></section>`,
     dialog: `
 <dialog data-email data-contacto aria-labelledby="dialogo-titulo">
@@ -171,7 +166,7 @@ export function textPage(c, id) {
     title: `${doc.title} | APL Consulting`,
     description: doc.description,
     body: `<div class="escuro"><div class="titulo wrap"><h1>${x(doc.title)}</h1></div></div>
-<div class="corpo seccao wrap">
+<div class="corpo wrap">
 ${sections.map((s) => `<section class="eixo">
 <h2 class="a">${x(s.title)}</h2>
 <div class="b">${(s.text ?? []).map((p) => `<p>${fill(p)}</p>`).join('\n')}${s.rows.length ? `<dl class="ficha">
@@ -188,7 +183,7 @@ export function projectIndex(c) {
     title: t.projects.pageTitle,
     description: t.projects.description,
     body: `<div class="escuro"><div class="titulo wrap"><h1>${typeset(t.projects.title, lang)}</h1></div></div>
-<div class="seccao wrap eixo"><div class="b">${projectList(c, projects, 2)}</div></div>`,
+<div class="projetos"><div class="wrap">${projectList(c, projects, 2)}</div></div>`,
   };
 }
 
@@ -202,9 +197,10 @@ export function projectPage(c, p) {
     title: `${p.title[lang]} | APL Consulting`,
     description: p.summary[lang],
     body: `<div class="escuro"><div class="titulo wrap"><h1>${x(p.title[lang])}</h1><p>${x(p.summary[lang])}</p></div></div>
-<article class="corpo seccao wrap">
-${p.image ? `<figure><img src="${u(p.image.src)}" width="${p.image.width}" height="${p.image.height}" alt="${x(p.image.alt[lang])}"></figure>\n` : ''}<section class="eixo"><h2 class="a">${x(f.types[p.type])}</h2>${rows.length ? `<dl class="ficha b">${rows.map(([k, v]) => `<dt>${x(k)}</dt><dd>${x(v)}</dd>`).join('')}</dl>` : ''}</section>
+<article class="corpo wrap">
+${p.images?.[0] ? `<div class="principal">${figure(c, p.images[0])}</div>\n` : ''}${rows.length ? `<section class="eixo"><h2 class="a">${x(f.types[p.type])}</h2><dl class="ficha b">${rows.map(([k, v]) => `<dt>${x(k)}</dt><dd>${x(v)}</dd>`).join('')}</dl></section>` : ''}
 ${parts.map((k) => `<section class="eixo"><h2 class="a">${x(f[k])}</h2><div class="b">${[].concat(p[k][lang]).map((s) => `<p>${x(s)}</p>`).join('')}</div></section>`).join('\n')}
+${p.images?.length > 1 ? `<section class="galeria" aria-label="${x(f.images)}">${p.images.slice(1).map((i) => figure(c, i)).join('\n')}</section>` : ''}
 ${p.link ? `<section class="eixo"><p class="b"><a href="${p.link}">${x(f.link)}</a></p></section>` : ''}
 </article>`,
   };
@@ -228,8 +224,8 @@ export function notFound(c) {
 <link rel="stylesheet" href="${u('/assets/site.css')}?v=${c.version}">
 </head>
 <body class="escuro">
-<main class="wrap seccao">
-<img src="${u('/assets/logo.webp')}" width="148" height="80" alt="APL Consulting">
+<main class="wrap titulo">
+<img src="${u('/assets/logo.webp')}" width="222" height="120" alt="APL Consulting">
 <h1>404</h1>
 <ul class="lista">
 ${rows.map(([l, a, b]) => `<li lang="${l}"><p>${a} <a href="${u(site.routes.home[l])}">${b}</a></p></li>`).join('\n')}

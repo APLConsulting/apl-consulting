@@ -13,6 +13,8 @@ Site estático em francês, português e inglês, publicado pelo GitHub Pages a 
 | `_src/content/legal-data.json` | Dados legais. `null` significa por confirmar |
 | `_src/content/projects/` | Projetos reais, um ficheiro por projeto |
 | `_src/templates.mjs` | Estrutura HTML das páginas |
+| `_src/desenhos.mjs` | Desenhos técnicos em SVG, calculados a partir de medidas |
+| `assets/desenhos.js` | Movimento dos desenhos |
 | `_src/build.mjs` | Gerador, sem dependências |
 | `_src/tests/browser.py` | Validação num Chrome real |
 | `assets/` | CSS, JavaScript, tipo de letra e imagens |
@@ -56,4 +58,4 @@ Sem projetos publicados não existe página, ligação no menu nem entrada no si
 5. Obter autorização expressa para o merge.
 
 `CNAME`, DNS e serviços de email não fazem parte deste processo e não devem ser alterados.
-O tipo de letra Archivo tem licença SIL OFL 1.1 (`assets/archivo-OFL.txt`).
+O tipo de letra Hubot Sans tem licença SIL OFL 1.1 com nome reservado (`assets/hubot-sans-OFL.txt`): usar o ficheiro tal como é distribuído.

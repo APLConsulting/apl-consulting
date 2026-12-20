@@ -49,14 +49,20 @@ for (const p of projects) {
   if (!p.verified?.by || !p.verified?.date) e('falta verified.by e verified.date (quem confirmou os factos e quando)');
   if (p.rightsConfirmed !== true) e('rightsConfirmed tem de ser true (direito de mostrar o projeto, incluindo autorização de terceiros)');
   if (p.link && !p.link.startsWith('https://')) e('link tem de começar por https://');
-  if (p.image && !(p.image.src?.startsWith('/assets/') && p.image.width && p.image.height && site.languages.every((l) => p.image.alt?.[l]))) e('image precisa de src em /assets/, width, height e alt nas três línguas');
+  // Capturas de ecrã: ficheiro existente, medidas, texto alternativo e revisão de dados confidenciais.
+  for (const [i, img] of (p.images ?? []).entries()) {
+    if (!img.src?.startsWith('/assets/projetos/') || !(existsSync(join(ROOT, img.src)) || existsSync(join(projectsDir, img.src)))) e(`images[${i}]: o ficheiro tem de existir em /assets/projetos/`);
+    if (!(img.width > 0 && img.height > 0)) e(`images[${i}]: faltam width e height`);
+    for (const l of site.languages) { if (!img.alt?.[l]) e(`images[${i}]: falta alt.${l}`); if (img.caption && !img.caption[l]) e(`images[${i}]: falta caption.${l}`); }
+  }
+  if (p.images?.length && p.imagesReviewed !== true) e('imagesReviewed tem de ser true (sem dados pessoais, de clientes ou de terceiros visíveis)');
 }
 if (new Set(projects.map((p) => p.slug)).size !== projects.length) errors.push('há projetos com o mesmo slug');
 projects.sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 if (errors.length) fail(errors);
 
 // 3. Páginas.
-const version = createHash('sha256').update(readFileSync(join(ROOT, 'assets/site.css'))).update(readFileSync(join(ROOT, 'assets/site.js'))).digest('hex').slice(0, 8);
+const version = createHash('sha256').update(readFileSync(join(ROOT, 'assets/site.css'))).update(readFileSync(join(ROOT, 'assets/site.js'))).update(readFileSync(join(ROOT, 'assets/desenhos.js'))).digest('hex').slice(0, 8);
 const projectPath = (p, l) => `${site.routes.projects[l]}${p.slug}/`;
 // Dados exigidos em cada regime de identificação do editor.
 const legalModes = { identified: ['name', 'address', 'phone', 'hostPhone'], anonymous: ['name', 'hostPhone'] };
@@ -106,7 +112,7 @@ ${indexed.flatMap((paths) => site.languages.map((l) => `<url><loc>${site.url}${p
 `);
 
 // 4. Verificações sobre o HTML gerado.
-const known = (path) => { const f = decodeURI(path.split(/[?#]/)[0]).slice(1); return files.has(f === '' || f.endsWith('/') ? `${f}index.html` : f) || existsSync(join(ROOT, f)); };
+const known = (path) => { const f = decodeURI(path.split(/[?#]/)[0]).slice(1); return files.has(f === '' || f.endsWith('/') ? `${f}index.html` : f) || existsSync(join(ROOT, f)) || existsSync(join(projectsDir, f)); };
 for (const [name, html] of files) {
   if (!name.endsWith('.html')) continue;
   const e = (m) => errors.push(`${name}: ${m}`);
@@ -143,7 +149,7 @@ if (flag('--check')) {
   }
   for (const [f, body] of files) { mkdirSync(dirname(join(OUT, f)), { recursive: true }); writeFileSync(join(OUT, f), body); }
   if (OUT === ROOT) writeFileSync(manifest, listing);
-  else { cpSync(join(ROOT, 'assets'), join(OUT, 'assets'), { recursive: true }); for (const f of ['favicon.ico', 'logo-apl-branco.png', 'CNAME']) cpSync(join(ROOT, f), join(OUT, f)); }
+  else { cpSync(join(ROOT, 'assets'), join(OUT, 'assets'), { recursive: true }); if (existsSync(join(projectsDir, 'assets'))) cpSync(join(projectsDir, 'assets'), join(OUT, 'assets'), { recursive: true }); for (const f of ['favicon.ico', 'logo-apl-branco.png', 'CNAME']) cpSync(join(ROOT, f), join(OUT, f)); }
   console.log(`OK  ${files.size} ficheiros gerados${projects.length ? `, ${projects.length} projeto(s)` : ', sem projetos publicados'}`);
 }
 if (legalPending.length) console.log(`AVISO  ${legalPending.length} campos legais por confirmar. O site não deve ser publicado.`);

@@ -13,32 +13,9 @@
   "home": {
     "title": "APL Consulting | Digital systems and automation",
     "description": "APL Consulting, an independent software, system integration and automation project in Provence-Alpes-Côte d'Azur, France.",
-    "h1": "Systems that talk to each other and take over repetitive work.",
-    "lead": "Software development, system integration and process automation.",
+    "h1": "Every step at the right moment.",
+    "lead": "Software, system integration and process automation.",
     "see": "See the expertise",
-    "flow": {
-      "title": "Example: the same order, before and after",
-      "manual": {
-        "title": "By hand",
-        "text": "One person retypes the same data into every tool.",
-        "steps": [
-          "Read the email",
-          "Copy to spreadsheet",
-          "Retype in back office",
-          "Notify the customer"
-        ]
-      },
-      "linked": {
-        "title": "Integrated",
-        "text": "One person confirms. The system carries out the three steps in blue.",
-        "steps": [
-          "Confirm the order",
-          "Spreadsheet updated",
-          "Back office updated",
-          "Customer notified"
-        ]
-      }
-    },
     "about": {
       "title": "An independent project in digital systems and automation.",
       "text": "APL Consulting is developed in Provence-Alpes-Côte d'Azur, France. This site presents its expertise."
@@ -52,17 +29,39 @@
       "items": [
         {
           "title": "Analysis and architecture",
-          "text": "Study of existing systems, choice of technology and solution design."
+          "text": "Study of existing systems, choice of technology and solution design.",
+          "drawing": "The system as it stands, read layer by layer."
         },
         {
           "title": "Development and integration",
-          "text": "Applications, connections between systems, process automation and data migration."
+          "text": "Applications, connections between systems, process automation and data migration.",
+          "drawing": "The layers separated and connected to each other."
         },
         {
           "title": "Diagnostics and maintenance",
-          "text": "Remote technical problem solving and preventive maintenance."
+          "text": "Remote technical problem solving and preventive maintenance.",
+          "drawing": "Only the layer to repair comes out. The others stay in place."
         }
       ]
+    },
+    "mechanism": {
+      "label": "Technical drawing of a six-position Geneva drive, with its crank and locking disc",
+      "name": "Six-position Geneva drive",
+      "text": "Each turn of the crank moves the wheel exactly 60° and locks it until the next turn. A good automated process works the same way.",
+      "step": "Advance one step"
+    },
+    "system": {
+      "label": "Exploded view of an application in four layers: connections, data, rules and interface",
+      "layers": [
+        "Connections",
+        "Data",
+        "Rules",
+        "Interface"
+      ]
+    },
+    "graph": {
+      "label": "Chart of the wheel position over six turns of the crank: six steps of 60°",
+      "text": "The wheel over six turns: six equal steps, with no accumulated drift."
     }
   },
   "copy": {
@@ -89,7 +88,9 @@
     "result": "Result",
     "year": "Year",
     "technologies": "Technologies",
-    "link": "View the project"
+    "link": "View the project",
+    "next": "Other projects",
+    "images": "Images"
   },
   "pending": "To be confirmed",
   "legal": {
@@ -250,7 +251,7 @@
           ],
           [
             "Typeface",
-            "Archivo, under the SIL Open Font License 1.1"
+            "Hubot Sans, under the SIL Open Font License 1.1"
           ]
         ]
       },

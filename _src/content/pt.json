@@ -13,32 +13,9 @@
   "home": {
     "title": "APL Consulting | Sistemas digitais e automação",
     "description": "APL Consulting, projeto independente de software, integração de sistemas e automação, em Provence-Alpes-Côte d'Azur.",
-    "h1": "Sistemas que comunicam entre si e eliminam o trabalho repetitivo.",
-    "lead": "Desenvolvimento de software, integração de sistemas e automação de processos.",
+    "h1": "Cada passo no momento certo.",
+    "lead": "Software, integração de sistemas e automação de processos.",
     "see": "Ver as competências",
-    "flow": {
-      "title": "Exemplo: a mesma encomenda, antes e depois",
-      "manual": {
-        "title": "À mão",
-        "text": "Uma pessoa repete os mesmos dados em cada ferramenta.",
-        "steps": [
-          "Ler o email",
-          "Copiar para a folha",
-          "Repetir na gestão",
-          "Avisar o cliente"
-        ]
-      },
-      "linked": {
-        "title": "Com integração",
-        "text": "Uma pessoa confirma. O sistema faz os três passos a azul.",
-        "steps": [
-          "Confirmar o pedido",
-          "Folha atualizada",
-          "Gestão atualizada",
-          "Cliente avisado"
-        ]
-      }
-    },
     "about": {
       "title": "Um projeto independente de sistemas digitais e automação.",
       "text": "A APL Consulting é desenvolvida a partir de Provence-Alpes-Côte d'Azur, em França. Este site apresenta as suas competências."
@@ -52,17 +29,39 @@
       "items": [
         {
           "title": "Análise e arquitetura",
-          "text": "Estudo de sistemas existentes, escolha de tecnologias e desenho da solução."
+          "text": "Estudo de sistemas existentes, escolha de tecnologias e desenho da solução.",
+          "drawing": "O sistema tal como existe, lido camada a camada."
         },
         {
           "title": "Desenvolvimento e integração",
-          "text": "Aplicações, ligação entre sistemas, automação de processos e migração de dados."
+          "text": "Aplicações, ligação entre sistemas, automação de processos e migração de dados.",
+          "drawing": "As camadas separadas e ligadas entre si."
         },
         {
           "title": "Diagnóstico e manutenção",
-          "text": "Resolução de problemas técnicos à distância e manutenção preventiva."
+          "text": "Resolução de problemas técnicos à distância e manutenção preventiva.",
+          "drawing": "Só sai a camada a corrigir. As outras ficam no lugar."
         }
       ]
+    },
+    "mechanism": {
+      "label": "Desenho técnico de uma cruz de Malta de seis posições, com a manivela e o disco de travamento",
+      "name": "Cruz de Malta de seis posições",
+      "text": "Cada volta da manivela avança a cruz exatamente 60° e trava-a até à volta seguinte. Um bom processo automático funciona assim.",
+      "step": "Avançar um passo"
+    },
+    "system": {
+      "label": "Vista explodida de uma aplicação em quatro camadas: ligações, dados, regras e interface",
+      "layers": [
+        "Ligações",
+        "Dados",
+        "Regras",
+        "Interface"
+      ]
+    },
+    "graph": {
+      "label": "Gráfico da posição da cruz ao longo de seis voltas da manivela: seis degraus de 60°",
+      "text": "O movimento da cruz em seis voltas: seis passos iguais, sem desvio acumulado."
     }
   },
   "copy": {
@@ -89,7 +88,9 @@
     "result": "Resultado",
     "year": "Ano",
     "technologies": "Tecnologias",
-    "link": "Ver o projeto"
+    "link": "Ver o projeto",
+    "next": "Outros projetos",
+    "images": "Imagens"
   },
   "pending": "Por confirmar",
   "legal": {
@@ -250,7 +251,7 @@
           ],
           [
             "Tipo de letra",
-            "Archivo, sob licença SIL Open Font License 1.1"
+            "Hubot Sans, sob licença SIL Open Font License 1.1"
           ]
         ]
       },

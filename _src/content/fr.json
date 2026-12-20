@@ -13,32 +13,9 @@
   "home": {
     "title": "APL Consulting | Systèmes numériques et automatisation",
     "description": "APL Consulting, projet indépendant de logiciel, d'intégration de systèmes et d'automatisation, en Provence-Alpes-Côte d'Azur.",
-    "h1": "Des systèmes qui communiquent entre eux et suppriment les tâches répétitives.",
-    "lead": "Développement logiciel, intégration de systèmes et automatisation de processus.",
+    "h1": "Chaque étape au bon moment.",
+    "lead": "Logiciel, intégration de systèmes et automatisation de processus.",
     "see": "Voir les compétences",
-    "flow": {
-      "title": "Exemple : la même commande, avant et après",
-      "manual": {
-        "title": "À la main",
-        "text": "Une personne ressaisit les mêmes données dans chaque outil.",
-        "steps": [
-          "Lire l'e-mail",
-          "Copier dans le tableur",
-          "Ressaisir en gestion",
-          "Prévenir le client"
-        ]
-      },
-      "linked": {
-        "title": "Avec intégration",
-        "text": "Une personne valide. Le système réalise les trois étapes en bleu.",
-        "steps": [
-          "Valider la commande",
-          "Tableur à jour",
-          "Gestion à jour",
-          "Client prévenu"
-        ]
-      }
-    },
     "about": {
       "title": "Un projet indépendant de systèmes numériques et d'automatisation.",
       "text": "APL Consulting est développé depuis la région Provence-Alpes-Côte d'Azur. Ce site présente ses compétences."
@@ -52,17 +29,39 @@
       "items": [
         {
           "title": "Analyse et architecture",
-          "text": "Étude de systèmes existants, choix des technologies et conception de la solution."
+          "text": "Étude de systèmes existants, choix des technologies et conception de la solution.",
+          "drawing": "Le système tel qu'il existe, lu couche par couche."
         },
         {
           "title": "Développement et intégration",
-          "text": "Applications, liaison entre systèmes, automatisation de processus et migration de données."
+          "text": "Applications, liaison entre systèmes, automatisation de processus et migration de données.",
+          "drawing": "Les couches séparées et reliées entre elles."
         },
         {
           "title": "Diagnostic et maintenance",
-          "text": "Résolution de problèmes techniques à distance et maintenance préventive."
+          "text": "Résolution de problèmes techniques à distance et maintenance préventive.",
+          "drawing": "Seule la couche à corriger sort. Les autres restent en place."
         }
       ]
+    },
+    "mechanism": {
+      "label": "Dessin technique d'une croix de Malte à six positions, avec sa manivelle et son disque de verrouillage",
+      "name": "Croix de Malte à six positions",
+      "text": "Chaque tour de manivelle avance la croix d'exactement 60° puis la verrouille jusqu'au tour suivant. Un bon processus automatique fonctionne ainsi.",
+      "step": "Avancer d'une étape"
+    },
+    "system": {
+      "label": "Vue éclatée d'une application en quatre couches : connexions, données, règles et interface",
+      "layers": [
+        "Connexions",
+        "Données",
+        "Règles",
+        "Interface"
+      ]
+    },
+    "graph": {
+      "label": "Graphique de la position de la croix sur six tours de manivelle : six paliers de 60°",
+      "text": "Le mouvement de la croix sur six tours : six pas égaux, sans écart cumulé."
     }
   },
   "copy": {
@@ -89,7 +88,9 @@
     "result": "Résultat",
     "year": "Année",
     "technologies": "Technologies",
-    "link": "Voir le projet"
+    "link": "Voir le projet",
+    "next": "Autres projets",
+    "images": "Images"
   },
   "pending": "À confirmer",
   "legal": {
@@ -250,7 +251,7 @@
           ],
           [
             "Police de caractères",
-            "Archivo, sous licence SIL Open Font License 1.1"
+            "Hubot Sans, sous licence SIL Open Font License 1.1"
           ]
         ]
       },

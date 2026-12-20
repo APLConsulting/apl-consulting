@@ -1,152 +1,211 @@
-@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:400 600;font-stretch:100% 115%;font-display:swap}
+@font-face{font-family:"Hubot Sans";src:url(hubot-sans.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Hubot reserva";src:local("Arial"),local("Liberation Sans");size-adjust:102.4%;ascent-override:106.5%;descent-override:31.3%;line-gap-override:0.0%}
 
 :root{
-  --carvao:#131619;      /* fundo do logótipo */
+  --carvao:#121518;      /* fundo do logótipo */
   --azul:#0875c9;        /* azul do logótipo */
-  --azul-texto:#0a5da6;  /* ligações sobre fundo claro */
-  --azul-claro:#6db8f5;  /* texto azul sobre carvão */
+  --azul-texto:#0a5da6;
   --ardosia:#4a5560;
+  --traco:#8793a0;       /* linhas de eixo e cotas */
   --nevoa:#e6ebef;
-  --prata:#c9d1d8;       /* texto secundário sobre carvão */
+  --prata:#c9d1d8;
   --branco:#fff;
-  --margem:clamp(20px,4vw,64px);
-  --seccao:clamp(56px,6.4vw,96px);
-  --inclinacao:-13.8deg; /* ângulo das letras do logótipo */
+  --margem:clamp(20px,4.4vw,72px);
+  --curva:cubic-bezier(.3,0,.1,1);
 }
-
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--branco);color:var(--carvao);font:400 1.0625rem/1.6 Archivo,Arial,sans-serif}
-h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+body{margin:0;background:var(--branco);color:var(--carvao);word-spacing:.05em;font:400 1.0625rem/1.6 "Hubot Sans","Hubot reserva",Arial,sans-serif}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
 ol,ul{padding:0;list-style:none}
-h1,h2,h3{font-weight:600;font-stretch:115%;letter-spacing:-.015em;text-wrap:balance}
-h2{font-size:clamp(1.625rem,2.4vw,2.25rem);line-height:1.15}
-a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-
-.wrap{width:100%;max-width:1448px;margin:0 auto;padding-inline:var(--margem)}
+h1,h2,h3{font-weight:600;letter-spacing:-.018em;word-spacing:.07em;text-wrap:balance}
+h2{font-size:clamp(2rem,3.6vw,3.25rem);line-height:1.08}
+a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+svg{display:block;width:100%;height:auto}
+img{max-width:100%;height:auto}
+.wrap{width:100%;max-width:1480px;margin-inline:auto;padding-inline:var(--margem)}
 .escuro{background:var(--carvao);color:var(--branco)}
-.saltar{position:absolute;left:var(--margem);top:-100px;padding:12px 16px;background:var(--branco);color:var(--carvao);z-index:1}
+main{margin-top:-1px} /* evita um fio claro entre os dois campos escuros */
+.saltar{position:absolute;left:var(--margem);top:-100px;padding:12px 16px;background:var(--branco);color:var(--carvao);z-index:2}
 .saltar:focus{top:8px}
 
-/* Eixo da página: título à esquerda, conteúdo sempre a partir da quinta coluna */
-.eixo{display:grid;gap:28px 32px}
-
 /* Cabeçalho */
-.topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:20px}
-.marca{display:block;margin-left:-5px}
-.marca img{display:block;width:148px;height:80px}
-.menu{display:flex;flex-wrap:wrap;gap:0 clamp(18px,3vw,44px);order:3;flex-basis:100%}
-.menu a,.idiomas a{display:block;line-height:44px;text-decoration:none}
-.menu a:hover{text-decoration:underline}
-.idiomas{display:flex;margin-right:-12px}
-.idiomas a{min-width:44px;text-align:center;color:var(--prata)}
-.idiomas a:hover{color:var(--branco)}
-.idiomas a[aria-current]{color:var(--branco);font-weight:600;text-decoration:underline;text-decoration-color:var(--azul);text-decoration-thickness:3px;text-underline-offset:.45em}
-
-main{margin-top:-1px} /* evita um fio claro entre os dois campos escuros */
+.topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-top:clamp(16px,2vw,28px)}
+.marca{display:block;margin-left:-7px}
+.marca img{display:block;width:clamp(150px,15.4vw,222px);height:auto}
+.menu{order:3;flex-basis:100%;display:flex;flex-wrap:wrap;gap:0 clamp(18px,3vw,48px);margin-top:8px}
+.menu a,.idiomas a{position:relative;display:block;line-height:44px;text-decoration:none}
+/* O sublinhado entra pela esquerda, como uma cota a ser traçada */
+.menu a::after,.idiomas a::after,.seguir::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--azul);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--curva)}
+.menu a:hover::after,.menu a:focus-visible::after{transform:none}
+.idiomas{display:flex;gap:20px}
+.idiomas a{min-width:28px;text-align:center;color:var(--prata)}
+.idiomas a:hover,.idiomas a[aria-current]{color:var(--branco)}
+.idiomas a[aria-current]::after{transform:none}
 
 /* Abertura */
-.abertura{padding-block:clamp(48px,7vw,112px) var(--seccao)}
-.abertura h1{font-size:clamp(2rem,5.1vw,4.75rem);line-height:1.04;letter-spacing:-.022em;max-width:17.5em}
-.abertura .eixo{margin-top:clamp(28px,3.5vw,52px)}
-.lead{font-size:clamp(1.125rem,1.5vw,1.375rem);line-height:1.5;color:var(--prata);max-width:34em}
-.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
-.lead+.acoes{margin-top:28px}
-.acoes>a:not(.botao){line-height:48px}
+.abertura .wrap{display:grid;gap:40px 32px;padding-block:clamp(40px,5vw,64px) clamp(56px,6vw,96px)}
+.abertura h1{font-size:clamp(2.75rem,5.9vw,5.6rem);line-height:1.02;letter-spacing:-.028em}
+.lead{margin-top:clamp(20px,2.2vw,32px);max-width:24em;font-size:clamp(1.1875rem,1.6vw,1.5rem);line-height:1.45;color:var(--prata)}
+.seguir{position:relative;display:inline-block;margin-top:clamp(20px,2.4vw,36px);line-height:44px;font-size:1.125rem;font-weight:600;text-decoration:none}
+.seguir::after{transform:none;bottom:6px}
+.seguir:hover::after{animation:tracar .45s var(--curva)}
+@keyframes tracar{from{transform:scaleX(0)}to{transform:none}}
 
-.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border:1.5px solid transparent;border-radius:2px;font:600 1rem/1.25 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .12s,color .12s}
-.botao:hover{text-decoration:none}
-.botao-azul{background:var(--azul);color:var(--branco)}
-.botao-azul:hover{background:var(--azul-texto)}
-.botao-branco{background:var(--branco);color:var(--carvao)}
-.botao-branco:hover{background:var(--nevoa)}
-.botao-linha{background:none;border-color:currentColor;color:inherit}
-.botao-linha:hover{background:var(--branco);color:var(--carvao)}
-.botao svg{flex:none}
+.peca figcaption{display:grid;gap:6px;justify-items:start;max-width:30em;margin-top:20px;color:var(--prata);line-height:1.5}
+.peca strong{color:var(--branco);font-weight:600}
+.mecanismo{max-width:460px;margin-inline:auto}
+.mecanismo .eixos,.mecanismo .cotas{fill:none;stroke:var(--traco);stroke-width:1.5}
+.mecanismo .eixos{stroke-dasharray:26 6 4 6}
+.mecanismo .cruz{fill:var(--azul)}
+.mecanismo .cubo{fill:none;stroke:var(--carvao);stroke-width:3}
+.mecanismo .braco{fill:var(--ardosia)}
+.mecanismo .disco{fill:var(--nevoa)}
+.mecanismo .pino{fill:var(--branco);stroke:var(--carvao);stroke-width:4}
+.mecanismo .vazio{fill:var(--carvao)}
+.mecanismo .marca-roda{fill:none;stroke:var(--branco);stroke-width:5}
+.mecanismo .cota{fill:var(--branco);font-size:30px;text-anchor:middle;dominant-baseline:middle}
 
-/* Percurso de uma encomenda. O traço tem a inclinação do logótipo e separa os passos. */
-.percurso{padding-bottom:var(--seccao)}
-.percurso h2{font-size:1.25rem;line-height:1.3;letter-spacing:0}
-.via h3{font-size:1.0625rem;line-height:1.4;letter-spacing:0;font-stretch:100%}
-.via p{color:var(--prata);max-width:22em}
-.via+.via{margin-top:40px}
-.percurso h2+.via{margin-top:28px}
-.passos{display:grid;gap:10px;font-size:clamp(1.125rem,1.55vw,1.375rem);line-height:1.25;font-weight:600;font-stretch:108%}
-.passos li{text-wrap:balance;position:relative;display:flex;align-items:center;min-height:44px;padding-left:28px}
-.passos li::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--prata);transform:skewX(var(--inclinacao))}
-.passos .auto{color:var(--azul-claro)}
-.passos .auto::before{width:5px;background:var(--azul)}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border:1.5px solid currentColor;border-radius:2px;background:none;color:inherit;font:600 1rem/1.25 "Hubot Sans","Hubot reserva",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .16s,color .16s,border-color .16s}
+.botao:hover{background:var(--branco);color:var(--carvao)}
+.botao svg{flex:none;width:18px}
+.peca .botao{margin-top:12px;color:var(--branco)}
+.peca .botao:hover{color:var(--carvao)}
+.botao-azul{background:var(--azul);border-color:var(--azul);color:var(--branco)}
+.botao-azul:hover{background:var(--azul-texto);border-color:var(--azul-texto);color:var(--branco)}
+.botao-linha:hover{background:var(--carvao);color:var(--branco);border-color:var(--carvao)}
 
-/* Serviços e projetos */
-.seccao{padding-block:var(--seccao)}
-.lista>li+li{margin-top:clamp(36px,4vw,60px)}
-.lista h3{font-size:clamp(1.375rem,2.2vw,2rem);line-height:1.2}
-.lista p{margin-top:10px;max-width:40em;font-size:1.125rem}
+/* Competências: um desenho, três operações sobre ele */
+.competencias{display:grid;gap:32px;padding-block:clamp(64px,8vw,128px)}
+.operacoes li{padding-block:22px;border-top:1px solid var(--prata)}
+.operacoes li:last-child{border-bottom:1px solid var(--prata)}
+.operacoes h3{font-size:clamp(1.375rem,1.9vw,1.75rem);line-height:1.2}
+.operacoes button{position:relative;display:block;width:100%;min-height:44px;padding:4px 0 4px 34px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;word-spacing:inherit;text-align:left;cursor:pointer;opacity:1}
+/* Traço com a inclinação do logótipo: assinala a operação mostrada no desenho */
+.operacoes button::before{content:"";position:absolute;left:8px;top:9px;bottom:9px;width:2px;background:var(--traco);transform:skewX(-13.8deg);transition:width .22s var(--curva),background-color .22s}
+.operacoes button:hover::before{background:var(--azul)}
+.operacoes button[aria-pressed=true]::before{width:8px;background:var(--azul)}
+.operacoes button:disabled{color:inherit;cursor:auto}
+.operacoes p{margin:6px 0 0 34px;max-width:34em}
+.operacoes .legenda{color:var(--azul-texto)}
 
-/* Para quem */
-.tese{background:var(--nevoa)}
-.tese h2{font-size:clamp(1.75rem,3.9vw,3.5rem);line-height:1.1;max-width:20em}
-.tese .eixo{margin-top:clamp(24px,3vw,44px)}
-.tese p{max-width:38em;font-size:1.125rem}
+.sistema{overflow:visible;max-width:720px;margin-inline:auto}
+.sistema .camada{transition:transform .9s var(--curva)}
+.sistema .face{fill:var(--branco);stroke:var(--carvao);stroke-width:2;stroke-linejoin:round;transition:fill .4s}
+.sistema .lado{fill:var(--prata);stroke:var(--carvao);stroke-width:2;stroke-linejoin:round}
+.sistema .escura{fill:var(--traco)}
+.sistema .t,.sistema .f,.sistema .b{fill:none;stroke:var(--carvao);stroke-width:1.75;vector-effect:non-scaling-stroke;transition:stroke .4s}
+.sistema .f{fill:var(--nevoa)}
+.sistema .b{fill:var(--azul);stroke:none;transition:fill .4s}
+.sistema .uniao{fill:none;stroke:var(--azul);stroke-width:2;stroke-dasharray:7 6;opacity:0;transition:opacity .35s}
+.sistema .guia{fill:none;stroke:var(--ardosia);stroke-width:1.5}
+.sistema text{font-size:21px;fill:var(--carvao)}
+.sistema .c0{transform:translateY(400px)}
+.sistema .c1{transform:translateY(270px)}
+.sistema .c2{transform:translateY(140px)}
+.sistema .c3{transform:translateY(10px)}
+[data-sistema=desenvolvimento] .uniao{opacity:1;transition-delay:.6s}
+[data-sistema=analise] .c0{transform:translateY(274px)}
+[data-sistema=analise] .c1{transform:translateY(236px)}
+[data-sistema=analise] .c2{transform:translateY(198px)}
+[data-sistema=analise] .c3{transform:translateY(160px)}
+[data-sistema=manutencao] .c2{transform:translate(-61px,175px)}
+[data-sistema=manutencao] .c2 .face{fill:var(--azul)}
+[data-sistema=manutencao] .c2 :is(.t,.f){stroke:var(--branco);fill:none}
+[data-sistema=manutencao] .c2 .b{fill:var(--branco)}
+
+/* Projetos: a captura real ocupa o lugar principal */
+.projetos{background:var(--nevoa)}
+.projetos>.wrap{padding-block:clamp(56px,7vw,112px)}
+.obras li{display:grid;gap:20px 32px;align-items:end}
+.projetos h2+.obras{margin-top:clamp(28px,3vw,48px)}
+.obras li+li{margin-top:clamp(48px,6vw,96px)}
+.obras .capa{display:block;background:var(--branco);border:1px solid var(--prata);overflow:hidden}
+.obras img,figure img{display:block;width:100%}
+.obras :is(h2,h3){font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.15}
+.obras h3 a,.obras h2 a{text-decoration:none}
+.obras a:hover{text-decoration:underline}
+.obras p{margin-top:10px;max-width:34em}
+.obras .tipo{color:var(--ardosia)}
+
+/* Sobre, com o gráfico verdadeiro do mecanismo */
+.sobre{background:var(--azul);color:var(--branco);overflow:hidden}
+.sobre .wrap:first-child{padding-top:clamp(64px,7vw,112px)}
+.sobre h2{max-width:17em;font-size:clamp(2rem,4.2vw,4rem)}
+.sobre p{margin-top:clamp(16px,1.8vw,28px);max-width:36em;font-size:1.1875rem}
+.sobre figure{margin-top:clamp(40px,5vw,72px)}
+.grafico{height:clamp(180px,22vw,340px)}
+.grafico path{fill:none;stroke:var(--branco);vector-effect:non-scaling-stroke}
+.grafico .curva{stroke-width:3;stroke-linejoin:round}
+.grafico .base{stroke-width:1}
+.sobre figcaption{padding-block:14px 32px}
 
 /* Contacto */
-.contacto{background:var(--azul);color:var(--branco)}
-.contacto .texto{max-width:34em;font-size:1.125rem}
-.endereco{display:block;margin:20px 0 24px;font-size:clamp(1.125rem,5.2vw,3.5rem);line-height:1.2;font-weight:600;font-stretch:108%;letter-spacing:-.015em;white-space:nowrap}
+.contacto .wrap{display:grid;gap:20px 32px;padding-block:clamp(64px,7vw,112px)}
+.endereco{display:block;margin:10px 0 24px;font-size:clamp(1.125rem,5vw,3.25rem);line-height:1.2;font-weight:600;letter-spacing:-.025em;white-space:nowrap}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
 .estado{min-height:1.6em;margin-top:12px}
-.contacto .estado{margin-bottom:-1.6em}
 
-/* Rodapé */
-.rodape{display:flex;flex-wrap:wrap;gap:4px 32px;padding-block:28px;color:var(--prata);font-size:1rem}
-.rodape p{line-height:44px;margin-right:auto}
+/* Rodapé: o logótipo no seu próprio fundo */
+.rodape{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 48px;padding-block:clamp(40px,4.4vw,64px);color:var(--prata)}
+.rodape img{display:block;width:clamp(200px,21vw,307px);margin-left:-10px}
 .rodape ul{display:flex;flex-wrap:wrap;gap:0 28px}
-.rodape a{display:block;line-height:44px;color:var(--branco)}
+.rodape a{display:block;line-height:44px;text-decoration-color:var(--ardosia)}
+.rodape a:hover{color:var(--branco);text-decoration-color:currentColor}
 
-/* Páginas de texto */
-.titulo{padding-block:clamp(40px,5vw,80px) clamp(40px,5vw,72px)}
-.titulo h1{font-size:clamp(2rem,4.2vw,3.75rem);line-height:1.06}
-.titulo p{margin-top:16px;max-width:38em;color:var(--prata);font-size:1.125rem}
-.corpo section+section{margin-top:clamp(40px,5vw,72px)}
-.corpo h2{font-size:1.375rem;line-height:1.3;letter-spacing:0}
+/* Páginas de texto e de projeto */
+.titulo{padding-block:clamp(36px,5vw,72px)}
+.titulo h1{font-size:clamp(2.25rem,5vw,4.75rem);line-height:1.04;letter-spacing:-.03em}
+.titulo p{margin-top:16px;max-width:36em;font-size:1.1875rem;color:var(--prata)}
+.titulo .lista{margin-top:24px}
+.corpo{padding-block:clamp(48px,6vw,96px)}
+.corpo section{display:grid;gap:14px 32px}
+.corpo section+section{margin-top:clamp(36px,4vw,56px)}
+.corpo h2{font-size:1.375rem;line-height:1.3;letter-spacing:-.01em}
 .corpo .b{max-width:42em}
 .corpo p+p{margin-top:14px}
+.corpo p+.ficha{margin-top:24px}
 .corpo a{color:var(--azul-texto)}
 .ficha{display:grid;gap:2px 24px}
-.corpo p+.ficha{margin-top:28px}
 .ficha dt{color:var(--ardosia)}
-.ficha dd{margin-bottom:14px;overflow-wrap:anywhere}
+.ficha dd{margin-bottom:12px;overflow-wrap:anywhere}
 .pendente{background:#ffe9a8;color:var(--carvao);padding:1px 5px}
-.corpo figure{margin:0 0 clamp(40px,5vw,72px)}
-.corpo img{display:block;max-width:100%;height:auto}
+.principal,.galeria{margin-bottom:clamp(40px,5vw,72px)}
+.corpo section.galeria{margin-top:clamp(40px,5vw,72px);gap:32px}
+figure img{border:1px solid var(--prata)}
+.corpo figcaption{margin-top:10px;max-width:42em;color:var(--ardosia)}
 
-/* Alternativa quando não abre nenhum programa de email */
-dialog{width:min(520px,calc(100vw - 40px));padding:clamp(24px,5vw,40px);border:0;border-radius:2px;background:var(--branco);color:var(--carvao)}
-dialog::backdrop{background:rgb(19 22 25/.72)}
-dialog h2{font-size:1.5rem}
+dialog{width:min(540px,calc(100vw - 40px));padding:clamp(24px,5vw,40px);border:0;border-radius:2px;background:var(--branco);color:var(--carvao)}
+dialog::backdrop{background:rgb(19 22 25/.75)}
+dialog h2{font-size:1.625rem;line-height:1.2}
 dialog p{margin-top:12px}
-dialog .endereco{font-size:clamp(1rem,4.6vw,1.5rem);margin:20px 0}
-dialog .botao-linha:hover{background:var(--carvao);color:var(--branco)}
+dialog .endereco{font-size:clamp(1rem,4.6vw,1.625rem);margin:20px 0}
 
+@media (max-width:639px){.sistema text{font-size:34px}.mecanismo .cota{font-size:38px}}
 @media (min-width:640px){
   .ficha{grid-template-columns:minmax(0,14em) minmax(0,1fr)}
   .ficha dd{margin-bottom:8px}
-  .passos{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-  .passos li{min-height:64px;padding-right:12px}
-  .passos li::before{left:7px}
+  .galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width:800px){
-  .menu{order:0;flex-basis:auto;margin-left:auto;margin-right:clamp(32px,5vw,88px)}
+@media (min-width:860px){
+  .menu{order:0;flex-basis:auto;margin:0 clamp(24px,5vw,96px) 0 auto}
 }
 @media (min-width:1000px){
-  .eixo{grid-template-columns:repeat(12,minmax(0,1fr))}
-  .eixo>.a{grid-column:1/span 4}
-  .eixo>.b{grid-column:5/-1}
-  .contacto .endereco{font-size:clamp(2rem,3.8vw,3.5rem)}
+  .abertura .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:1fr auto;gap:32px;padding-top:0}
+  .mensagem{align-self:center}
+  .peca{display:contents}
+  .mecanismo{grid-area:1/2/span 2;max-width:none;height:clamp(540px,78vh,800px)}
+  .peca figcaption{grid-area:2/1;margin:0}
+  .competencias{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .competencias h2{grid-column:1/-1}
+  .vista{grid-column:1/span 7}
+  .operacoes{grid-column:8/-1;align-self:center}
+  .contacto .endereco{font-size:clamp(2rem,3.5vw,3.25rem)}
+  .obras li{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+  .contacto .wrap,.corpo section:not(.galeria){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (forced-colors:active){.passos li::before{background:CanvasText}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{.menu,.idiomas,.acoes{display:none}}
