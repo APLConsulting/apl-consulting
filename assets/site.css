@@ -21,6 +21,7 @@ h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
 ol,ul{padding:0;list-style:none}
 h1,h2,h3{font-weight:600;letter-spacing:-.018em;word-spacing:.07em;text-wrap:balance}
 h2{font-size:clamp(2rem,3.6vw,3.25rem);line-height:1.08}
+p,figcaption span{text-wrap:pretty}
 a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}
 :focus-visible{outline:3px solid currentColor;outline-offset:5px}
 svg{display:block;width:100%;height:auto}
@@ -46,9 +47,9 @@ main{margin-top:-1px} /* evita um fio claro entre os dois campos escuros */
 .idiomas a[aria-current]::after{transform:none}
 
 /* Abertura */
-.abertura .wrap{display:grid;gap:40px 32px;padding-block:clamp(40px,5vw,64px) clamp(56px,6vw,96px)}
-.abertura h1{font-size:clamp(2.75rem,5.9vw,5.6rem);line-height:1.02;letter-spacing:-.028em}
-.lead{margin-top:clamp(20px,2.2vw,32px);max-width:24em;font-size:clamp(1.1875rem,1.6vw,1.5rem);line-height:1.45;color:var(--prata)}
+.abertura .wrap{display:grid;gap:40px 32px;padding-block:clamp(36px,5vw,64px) clamp(48px,4.4vw,72px)}
+.abertura h1{font-size:min(10vw,4.25rem);line-height:1.02;letter-spacing:-.028em}
+.lead{margin-top:clamp(20px,2.2vw,32px);max-width:27em;font-size:clamp(1.1875rem,1.5vw,1.4375rem);line-height:1.45;color:var(--prata)}
 .seguir{position:relative;display:inline-block;margin-top:clamp(20px,2.4vw,36px);line-height:44px;font-size:1.125rem;font-weight:600;text-decoration:none}
 .seguir::after{transform:none;bottom:6px}
 .seguir:hover::after{animation:tracar .45s var(--curva)}
@@ -78,7 +79,7 @@ main{margin-top:-1px} /* evita um fio claro entre os dois campos escuros */
 .botao-linha:hover{background:var(--carvao);color:var(--branco);border-color:var(--carvao)}
 
 /* Competências: um desenho, três operações sobre ele */
-.competencias{display:grid;gap:32px;padding-block:clamp(64px,8vw,128px)}
+.competencias{display:grid;gap:24px 32px;padding-block:clamp(56px,6vw,96px)}
 .operacoes li{padding-block:22px;border-top:1px solid var(--prata)}
 .operacoes li:last-child{border-bottom:1px solid var(--prata)}
 .operacoes h3{font-size:clamp(1.375rem,1.9vw,1.75rem);line-height:1.2}
@@ -132,10 +133,10 @@ main{margin-top:-1px} /* evita um fio claro entre os dois campos escuros */
 
 /* Sobre, com o gráfico verdadeiro do mecanismo */
 .sobre{background:var(--azul);color:var(--branco);overflow:hidden}
-.sobre .wrap:first-child{padding-top:clamp(64px,7vw,112px)}
+.sobre .wrap:first-child{padding-top:clamp(56px,6vw,96px)}
 .sobre h2{max-width:17em;font-size:clamp(2rem,4.2vw,4rem)}
 .sobre p{margin-top:clamp(16px,1.8vw,28px);max-width:36em;font-size:1.1875rem}
-.sobre figure{margin-top:clamp(40px,5vw,72px)}
+.sobre figure{margin-top:32px}
 .grafico{height:clamp(180px,22vw,340px)}
 .grafico path{fill:none;stroke:var(--branco);vector-effect:non-scaling-stroke}
 .grafico .curva{stroke-width:3;stroke-linejoin:round}
@@ -143,7 +144,7 @@ main{margin-top:-1px} /* evita um fio claro entre os dois campos escuros */
 .sobre figcaption{padding-block:14px 32px}
 
 /* Contacto */
-.contacto .wrap{display:grid;gap:20px 32px;padding-block:clamp(64px,7vw,112px)}
+.contacto .wrap{display:grid;gap:20px 32px;padding-block:clamp(56px,5.6vw,88px) clamp(32px,3.6vw,56px)}
 .endereco{display:block;margin:10px 0 24px;font-size:clamp(1.125rem,5vw,3.25rem);line-height:1.2;font-weight:600;letter-spacing:-.025em;white-space:nowrap}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
 .estado{min-height:1.6em;margin-top:12px}
@@ -183,6 +184,13 @@ dialog h2{font-size:1.625rem;line-height:1.2}
 dialog p{margin-top:12px}
 dialog .endereco{font-size:clamp(1rem,4.6vw,1.625rem);margin:20px 0}
 
+/* No telemóvel o desenho acompanha a lista, para se ver o que cada competência muda */
+@media (max-width:999px) and (min-height:640px){
+  .vista{position:sticky;top:0;z-index:1;padding-block:8px 16px;background:var(--branco)}
+  .sistema{max-height:42vh}
+  .operacoes button{scroll-margin-top:46vh}
+}
+@media (max-width:359px){.topo{column-gap:8px}.idiomas{gap:12px}.menu{column-gap:14px}}
 @media (max-width:639px){.sistema text{font-size:34px}.mecanismo .cota{font-size:38px}}
 @media (min-width:640px){
   .ficha{grid-template-columns:minmax(0,14em) minmax(0,1fr)}
@@ -195,13 +203,18 @@ dialog .endereco{font-size:clamp(1rem,4.6vw,1.625rem);margin:20px 0}
 @media (min-width:1000px){
   .abertura .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:1fr auto;gap:32px;padding-top:0}
   .mensagem{align-self:center}
+  .abertura h1{font-size:clamp(3.5rem,5.85vw,5.6rem)}
   .peca{display:contents}
   .mecanismo{grid-area:1/2/span 2;max-width:none;height:clamp(540px,78vh,800px)}
   .peca figcaption{grid-area:2/1;margin:0}
   .competencias{grid-template-columns:repeat(12,minmax(0,1fr))}
-  .competencias h2{grid-column:1/-1}
-  .vista{grid-column:1/span 7}
-  .operacoes{grid-column:8/-1;align-self:center}
+  .competencias{grid-template-rows:1fr auto auto 1fr}
+  .competencias h2{grid-area:2/8/auto/-1}
+  .vista{grid-area:1/1/-1/span 7;align-self:center}
+  .operacoes{grid-area:3/8/auto/-1}
+  /* A curva sobe para a direita: o texto ocupa o espaço livre acima do início */
+  .sobre figure{margin-top:calc(-1*clamp(60px,9vw,150px))}
+  .sobre .wrap:first-child{position:relative;z-index:1}
   .contacto .endereco{font-size:clamp(2rem,3.5vw,3.25rem)}
   .obras li{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
   .contacto .wrap,.corpo section:not(.galeria){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}

@@ -6,7 +6,7 @@ const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').rep
 
 // Apóstrofo tipográfico e espaço inseparável antes da pontuação dupla em francês.
 export const typeset = (s, lang) => {
-  let t = String(s).replace(/'/g, '’');
+  let t = String(s).replace(/'/g, '’').replace(/Côte d’Azur/g, 'Côte\u00a0d’Azur');
   if (lang === 'fr') t = t.replace(/ ([:;?!])/g, '\u00a0$1');
   return escape(t);
 };
