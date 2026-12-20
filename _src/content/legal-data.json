@@ -3,7 +3,7 @@
   "_dadosPessoais": "Este repositório é público. Não escrever aqui nome, morada, telefone ou outros dados pessoais sem autorização do próprio. personalDataAuthorized só passa a true com essa autorização.",
   "personalDataAuthorized": true,
   "mode": "anonymous",
-  "hostInformed": null,
+  "hostInformed": true,
   "name": "Alexandre Pereira Leite",
   "address": null,
   "phone": null,
@@ -14,7 +14,11 @@
     "fr": "Intérêt légitime à répondre aux messages reçus (RGPD, article 6, paragraphe 1, point f)",
     "en": "Legitimate interest in replying to messages received (GDPR, Article 6(1)(f))"
   },
-  "retention": null,
+  "retention": {
+    "pt": "12 meses após a última troca de mensagens, salvo obrigação legal de conservação mais longa",
+    "fr": "12 mois après le dernier échange de messages, sauf obligation légale de conservation plus longue",
+    "en": "12 months after the last exchange of messages, unless the law requires a longer period"
+  },
   "mailProvider": "Migadu",
   "intermediary": {
     "pt": "Cloudflare, Inc., que encaminha os pedidos ao site e trata o endereço IP dos visitantes",
@@ -22,5 +26,5 @@
     "en": "Cloudflare, Inc., which routes requests to the site and processes visitors' IP addresses"
   },
   "contentOwner": "Alexandre Pereira Leite",
-  "_registo": "20/12/2026: nome, responsável, titular, fornecedor de email e regime autorizados pelo próprio. Cloudflare confirmado nos cabeçalhos do domínio. Falta: hostInformed (identidade comunicada ao GitHub) e retention (prática real)."
+  "_registo": "20/12/2026: autorizados pelo próprio o nome, o regime não profissional, o fornecedor Migadu e a conservação de 12 meses; confirmou que o GitHub tem nome, morada e telefone. Cloudflare confirmado nos cabeçalhos do domínio."
 }
