@@ -46,6 +46,8 @@ a:hover{text-decoration-thickness:2px}
 .idiomas a:hover{color:var(--branco)}
 .idiomas a[aria-current]{color:var(--branco);font-weight:600;text-decoration:underline;text-decoration-color:var(--azul);text-decoration-thickness:3px;text-underline-offset:.45em}
 
+main{margin-top:-1px} /* evita um fio claro entre os dois campos escuros */
+
 /* Abertura */
 .abertura{padding-block:clamp(48px,7vw,112px) var(--seccao)}
 .abertura h1{font-size:clamp(2rem,5.1vw,4.75rem);line-height:1.04;letter-spacing:-.022em;max-width:17.5em}
