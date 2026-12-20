@@ -49,6 +49,7 @@ ${alternates}
 <script src="${u('/assets/site.js')}?v=${c.version}" defer></script>${isHome ? `\n<script type="module" src="${u('/assets/desenhos.js')}?v=${c.version}"></script>` : ''}${jsonld}
 </head>
 <body>
+<!--email_off--><!-- A Cloudflare não ofusca o endereço: tem de ficar legível mesmo sem JavaScript -->
 <a class="saltar" href="#conteudo">${x(t.nav.skip)}</a>
 <div class="escuro">
 <header class="topo wrap">
@@ -74,6 +75,7 @@ ${['legal', 'privacy', 'terms'].map((k) => `<li><a href="${u(site.routes[k][lang
 </ul></nav>
 </div>
 </footer>${page.dialog ?? ''}
+<!--/email_off-->
 </body>
 </html>
 `;
