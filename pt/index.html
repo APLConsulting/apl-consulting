@@ -24,17 +24,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=21c98b0d">
-<script src="/assets/site.js?v=21c98b0d" defer></script>
+<link rel="preload" href="/assets/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=8af9f659">
+<script src="/assets/site.js?v=8af9f659" defer></script>
+<script type="module" src="/assets/demo.js?v=8af9f659"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"APL Consulting","url":"https://apl-consulting.com/","inLanguage":["fr-FR","pt-PT","en"]}</script>
 </head>
 <body>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
-<div class="escuro">
-<header class="topo wrap">
+<header class="lado escuro">
 <a class="marca" href="/pt/" aria-label="APL Consulting, página inicial"><img src="/assets/logo.webp" width="148" height="80" alt=""></a>
 <nav class="menu" aria-label="Navegação principal">
+<a href="#demo">Exemplo</a>
 <a href="#skills">Competências</a>
 <a href="#about">Sobre</a>
 <a href="#contact">Contacto</a>
@@ -45,61 +47,49 @@
 <a href="/en/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
 </nav>
 </header>
-</div>
+<div class="folha">
 <main id="conteudo" tabindex="-1">
-<div class="escuro">
-<section class="abertura wrap">
-<h1>Sistemas que comunicam entre si e eliminam o trabalho repetitivo.</h1>
-<div class="eixo"><div class="b">
-<p class="lead">Desenvolvimento de software, integração de sistemas e automação de processos.</p>
-<div class="acoes"><a class="botao botao-azul" href="#skills">Ver as competências</a></div>
-</div></div>
-</section>
-<section class="percurso wrap" aria-labelledby="percurso">
-<h2 id="percurso">Exemplo: a mesma encomenda, antes e depois</h2>
-<div class="via eixo">
-<div class="a"><h3>À mão</h3><p>Uma pessoa repete os mesmos dados em cada ferramenta.</p></div>
-<ol class="passos b">
-<li>Ler o email</li>
-<li>Copiar para a folha</li>
-<li>Repetir na gestão</li>
-<li>Avisar o cliente</li>
-</ol>
+<section class="abertura" id="demo"><div class="wrap">
+<h1><span>Escrever</span> <span>uma vez só.</span></h1>
+<form class="frase" data-demo>Encomenda de <input type="number" aria-label="Quantidade" name="qty" min="1" max="999" value="12" inputmode="numeric" autocomplete="off" disabled> <select name="product" aria-label="Produto" autocomplete="off" disabled><option selected>rolamentos</option><option>filtros</option><option>correias</option></select> para entrega na <select name="day" aria-label="Dia de entrega" autocomplete="off" disabled><option>segunda-feira</option><option selected>terça-feira</option><option>quinta-feira</option></select></form>
+<p class="ajuda">Software, integração de sistemas e automação. Mude a encomenda e os quatro documentos acompanham.</p>
+</div></section>
+<div class="wrap">
+<div class="documentos">
+<section><h2>Folha de encomendas</h2>
+<table><thead><tr><th scope="col">Produto</th><th scope="col">Quantidade</th><th scope="col">Entrega</th></tr></thead><tbody>
+<tr><td>filtros</td><td>4</td><td>segunda-feira</td></tr>
+<tr><td>correias</td><td>2</td><td>segunda-feira</td></tr>
+<tr class="nova"><td><span data-campo="folha-produto">rolamentos</span></td><td><span data-campo="folha-qtd">12</span></td><td><span data-campo="folha-dia">terça-feira</span></td></tr>
+</tbody></table></section>
+<section><h2>Stock</h2><span class="numero" data-campo="stock-num">28</span><p><span data-campo="stock-nota">40 em armazém, menos 12 desta encomenda.</span></p></section>
+<section><h2>Guia de entrega</h2><div class="guia"><span class="numero" data-campo="guia-num">12</span><p><strong><span data-campo="guia-produto">rolamentos</span></strong><span data-campo="guia-dia">Entrega na terça-feira</span></p></div></section>
+<section><h2>Mensagem ao cliente</h2><p class="carta" aria-live="polite"><span data-campo="mensagem">Olá. A sua encomenda, 12 rolamentos, chega na terça-feira.</span></p></section>
 </div>
-<div class="via eixo">
-<div class="a"><h3>Com integração</h3><p>Uma pessoa confirma. O sistema faz os três passos a azul.</p></div>
-<ol class="passos b">
-<li>Confirmar o pedido</li>
-<li class="auto">Folha atualizada</li>
-<li class="auto">Gestão atualizada</li>
-<li class="auto">Cliente avisado</li>
-</ol>
+<p class="nota">Demonstração com dados de exemplo. Nada é enviado nem guardado.</p>
 </div>
-</section>
-</div>
-<section class="seccao wrap eixo" id="skills">
-<h2 class="a">Competências</h2>
-<ul class="lista b">
-<li><h3>Análise e arquitetura</h3><p>Estudo de sistemas existentes, escolha de tecnologias e desenho da solução.</p></li>
-<li><h3>Desenvolvimento e integração</h3><p>Aplicações, ligação entre sistemas, automação de processos e migração de dados.</p></li>
-<li><h3>Diagnóstico e manutenção</h3><p>Resolução de problemas técnicos à distância e manutenção preventiva.</p></li>
+<script type="application/json" id="demo-dados">{"intro":"Software, integração de sistemas e automação. Mude a encomenda e os quatro documentos acompanham.","parts":["Encomenda de","para entrega na","."],"labels":["Quantidade","Produto","Dia de entrega"],"products":[{"one":"rolamento","many":"rolamentos","stock":40},{"one":"filtro","many":"filtros","stock":18},{"one":"correia","many":"correias","stock":9}],"days":["segunda-feira","terça-feira","quinta-feira"],"sheet":{"title":"Folha de encomendas","cols":["Produto","Quantidade","Entrega"]},"stock":{"title":"Stock","enough":"{before} em armazém, menos {qty} desta encomenda.","missing":"Faltam {n}. O pedido ao fornecedor fica preparado."},"note":{"title":"Guia de entrega","when":"Entrega na {day}"},"message":{"title":"Mensagem ao cliente","text":"Olá. A sua encomenda, {goods}, chega na {day}."},"disclaimer":"Demonstração com dados de exemplo. Nada é enviado nem guardado."}</script>
+<section class="verbos wrap" id="skills">
+<h2>Competências</h2>
+<ul>
+<li><h3>Analisar</h3><p>Estudo de sistemas existentes, escolha de tecnologias e desenho da solução.</p></li>
+<li><h3>Desenvolver</h3><p>Aplicações, ligação entre sistemas, automação de processos e migração de dados.</p></li>
+<li><h3>Manter</h3><p>Resolução de problemas técnicos à distância e manutenção preventiva.</p></li>
 </ul>
 </section>
-<section class="tese" id="about"><div class="seccao wrap">
+<section class="sobre" id="about"><div class="wrap">
 <h2>Um projeto independente de sistemas digitais e automação.</h2>
-<div class="eixo"><p class="b">A APL Consulting é desenvolvida a partir de Provence-Alpes-Côte d’Azur, em França. Este site apresenta as suas competências.</p></div>
+<p>A APL Consulting é desenvolvida a partir de Provence-Alpes-Côte d’Azur, em França. Este site apresenta as suas competências.</p>
 </div></section>
-<section class="contacto" id="contact"><div class="seccao wrap eixo">
-<h2 class="a">Contacto</h2>
-<div class="b" data-contacto>
+<section class="contacto" id="contact"><div class="wrap" data-contacto>
+<h2>Contacto</h2>
 <p class="texto">Para perguntas sobre o projeto ou sobre este site.</p>
 <span class="endereco">contact@apl-consulting.com</span>
 <div class="acoes"><a class="botao botao-branco" href="mailto:contact@apl-consulting.com" data-mail>Escrever email</a><button type="button" class="botao botao-linha" data-copiar data-ok="Endereço copiado." data-falha="Não foi possível copiar. O endereço ficou selecionado para o copiar manualmente." hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6h10v10H6z"/><path d="M12 3.5V2H2v10h1.5"/></svg>Copiar endereço</button></div>
 <p class="estado" role="status"></p>
-</div>
 </div></section>
 </main>
-<footer class="escuro">
+<footer>
 <div class="rodape wrap">
 <p>APL Consulting</p>
 <nav aria-label="Informação legal"><ul>
@@ -109,6 +99,7 @@
 </ul></nav>
 </div>
 </footer>
+</div>
 <dialog data-email data-contacto aria-labelledby="dialogo-titulo">
 <h2 id="dialogo-titulo">O programa de email não abriu?</h2>
 <p>Copie o endereço e escreva a partir do seu correio habitual.</p>

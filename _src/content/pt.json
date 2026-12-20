@@ -1,6 +1,7 @@
 {
   "nav": {
     "label": "Navegação principal",
+    "demo": "Exemplo",
     "languages": "Idioma",
     "skip": "Saltar para o conteúdo",
     "projects": "Projetos",
@@ -13,32 +14,10 @@
   "home": {
     "title": "APL Consulting | Sistemas digitais e automação",
     "description": "APL Consulting, projeto independente de software, integração de sistemas e automação, em Provence-Alpes-Côte d'Azur.",
-    "h1": "Sistemas que comunicam entre si e eliminam o trabalho repetitivo.",
-    "lead": "Desenvolvimento de software, integração de sistemas e automação de processos.",
-    "see": "Ver as competências",
-    "flow": {
-      "title": "Exemplo: a mesma encomenda, antes e depois",
-      "manual": {
-        "title": "À mão",
-        "text": "Uma pessoa repete os mesmos dados em cada ferramenta.",
-        "steps": [
-          "Ler o email",
-          "Copiar para a folha",
-          "Repetir na gestão",
-          "Avisar o cliente"
-        ]
-      },
-      "linked": {
-        "title": "Com integração",
-        "text": "Uma pessoa confirma. O sistema faz os três passos a azul.",
-        "steps": [
-          "Confirmar o pedido",
-          "Folha atualizada",
-          "Gestão atualizada",
-          "Cliente avisado"
-        ]
-      }
-    },
+    "h1": [
+      "Escrever",
+      "uma vez só."
+    ],
     "about": {
       "title": "Um projeto independente de sistemas digitais e automação.",
       "text": "A APL Consulting é desenvolvida a partir de Provence-Alpes-Côte d'Azur, em França. Este site apresenta as suas competências."
@@ -51,18 +30,75 @@
       "title": "Competências",
       "items": [
         {
-          "title": "Análise e arquitetura",
+          "title": "Analisar",
           "text": "Estudo de sistemas existentes, escolha de tecnologias e desenho da solução."
         },
         {
-          "title": "Desenvolvimento e integração",
+          "title": "Desenvolver",
           "text": "Aplicações, ligação entre sistemas, automação de processos e migração de dados."
         },
         {
-          "title": "Diagnóstico e manutenção",
+          "title": "Manter",
           "text": "Resolução de problemas técnicos à distância e manutenção preventiva."
         }
       ]
+    },
+    "demo": {
+      "intro": "Software, integração de sistemas e automação. Mude a encomenda e os quatro documentos acompanham.",
+      "parts": [
+        "Encomenda de",
+        "para entrega na",
+        "."
+      ],
+      "labels": [
+        "Quantidade",
+        "Produto",
+        "Dia de entrega"
+      ],
+      "products": [
+        {
+          "one": "rolamento",
+          "many": "rolamentos",
+          "stock": 40
+        },
+        {
+          "one": "filtro",
+          "many": "filtros",
+          "stock": 18
+        },
+        {
+          "one": "correia",
+          "many": "correias",
+          "stock": 9
+        }
+      ],
+      "days": [
+        "segunda-feira",
+        "terça-feira",
+        "quinta-feira"
+      ],
+      "sheet": {
+        "title": "Folha de encomendas",
+        "cols": [
+          "Produto",
+          "Quantidade",
+          "Entrega"
+        ]
+      },
+      "stock": {
+        "title": "Stock",
+        "enough": "{before} em armazém, menos {qty} desta encomenda.",
+        "missing": "Faltam {n}. O pedido ao fornecedor fica preparado."
+      },
+      "note": {
+        "title": "Guia de entrega",
+        "when": "Entrega na {day}"
+      },
+      "message": {
+        "title": "Mensagem ao cliente",
+        "text": "Olá. A sua encomenda, {goods}, chega na {day}."
+      },
+      "disclaimer": "Demonstração com dados de exemplo. Nada é enviado nem guardado."
     }
   },
   "copy": {
@@ -250,7 +286,7 @@
           ],
           [
             "Tipo de letra",
-            "Archivo, sob licença SIL Open Font License 1.1"
+            "Sofia Sans, sob licença SIL Open Font License 1.1"
           ]
         ]
       },

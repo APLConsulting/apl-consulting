@@ -1,6 +1,7 @@
 {
   "nav": {
     "label": "Navigation principale",
+    "demo": "Exemple",
     "languages": "Langue",
     "skip": "Aller au contenu",
     "projects": "Projets",
@@ -13,32 +14,10 @@
   "home": {
     "title": "APL Consulting | Systèmes numériques et automatisation",
     "description": "APL Consulting, projet indépendant de logiciel, d'intégration de systèmes et d'automatisation, en Provence-Alpes-Côte d'Azur.",
-    "h1": "Des systèmes qui communiquent entre eux et suppriment les tâches répétitives.",
-    "lead": "Développement logiciel, intégration de systèmes et automatisation de processus.",
-    "see": "Voir les compétences",
-    "flow": {
-      "title": "Exemple : la même commande, avant et après",
-      "manual": {
-        "title": "À la main",
-        "text": "Une personne ressaisit les mêmes données dans chaque outil.",
-        "steps": [
-          "Lire l'e-mail",
-          "Copier dans le tableur",
-          "Ressaisir en gestion",
-          "Prévenir le client"
-        ]
-      },
-      "linked": {
-        "title": "Avec intégration",
-        "text": "Une personne valide. Le système réalise les trois étapes en bleu.",
-        "steps": [
-          "Valider la commande",
-          "Tableur à jour",
-          "Gestion à jour",
-          "Client prévenu"
-        ]
-      }
-    },
+    "h1": [
+      "Saisir",
+      "une seule fois."
+    ],
     "about": {
       "title": "Un projet indépendant de systèmes numériques et d'automatisation.",
       "text": "APL Consulting est développé depuis la région Provence-Alpes-Côte d'Azur. Ce site présente ses compétences."
@@ -51,18 +30,75 @@
       "title": "Compétences",
       "items": [
         {
-          "title": "Analyse et architecture",
+          "title": "Analyser",
           "text": "Étude de systèmes existants, choix des technologies et conception de la solution."
         },
         {
-          "title": "Développement et intégration",
+          "title": "Développer",
           "text": "Applications, liaison entre systèmes, automatisation de processus et migration de données."
         },
         {
-          "title": "Diagnostic et maintenance",
+          "title": "Maintenir",
           "text": "Résolution de problèmes techniques à distance et maintenance préventive."
         }
       ]
+    },
+    "demo": {
+      "intro": "Logiciel, intégration de systèmes et automatisation. Modifiez la commande : les quatre documents suivent.",
+      "parts": [
+        "Commande de",
+        "à livrer",
+        "."
+      ],
+      "labels": [
+        "Quantité",
+        "Produit",
+        "Jour de livraison"
+      ],
+      "products": [
+        {
+          "one": "roulement",
+          "many": "roulements",
+          "stock": 40
+        },
+        {
+          "one": "filtre",
+          "many": "filtres",
+          "stock": 18
+        },
+        {
+          "one": "courroie",
+          "many": "courroies",
+          "stock": 9
+        }
+      ],
+      "days": [
+        "lundi",
+        "mardi",
+        "jeudi"
+      ],
+      "sheet": {
+        "title": "Tableau des commandes",
+        "cols": [
+          "Produit",
+          "Quantité",
+          "Livraison"
+        ]
+      },
+      "stock": {
+        "title": "Stock",
+        "enough": "{before} en magasin, moins {qty} pour cette commande.",
+        "missing": "Il en manque {n}. La demande au fournisseur est préparée."
+      },
+      "note": {
+        "title": "Bon de livraison",
+        "when": "Livraison {day}"
+      },
+      "message": {
+        "title": "Message au client",
+        "text": "Bonjour. Votre commande, {goods}, arrive {day}."
+      },
+      "disclaimer": "Démonstration avec des données d'exemple. Rien n'est envoyé ni enregistré."
     }
   },
   "copy": {
@@ -250,7 +286,7 @@
           ],
           [
             "Police de caractères",
-            "Archivo, sous licence SIL Open Font License 1.1"
+            "Sofia Sans, sous licence SIL Open Font License 1.1"
           ]
         ]
       },

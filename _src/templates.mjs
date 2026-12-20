@@ -1,5 +1,7 @@
 // Modelos de página. Cada função devolve HTML; nenhum texto visível é escrito aqui.
 
+import { documents } from '../assets/demo.js';
+
 const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Apóstrofo tipográfico e espaço inseparável antes da pontuação dupla em francês.
@@ -42,16 +44,17 @@ ${alternates}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${u('/favicon.ico')}" sizes="48x48">
 <link rel="apple-touch-icon" href="${u('/assets/apple-touch-icon.png')}">
-<link rel="preload" href="${u('/assets/archivo.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${u('/assets/sofia-sans-extra-condensed.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${u('/assets/sofia-sans.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${u('/assets/site.css')}?v=${c.version}">
-<script src="${u('/assets/site.js')}?v=${c.version}" defer></script>${jsonld}
+<script src="${u('/assets/site.js')}?v=${c.version}" defer></script>${isHome ? `\n<script type="module" src="${u('/assets/demo.js')}?v=${c.version}"></script>` : ''}${jsonld}
 </head>
 <body>
 <a class="saltar" href="#conteudo">${x(t.nav.skip)}</a>
-<div class="escuro">
-<header class="topo wrap">
+<header class="lado escuro">
 <a class="marca" href="${u(home)}" aria-label="${x(t.nav.homeLink)}"><img src="${u('/assets/logo.webp')}" width="148" height="80" alt=""></a>
 <nav class="menu" aria-label="${x(t.nav.label)}">
+<a href="${anchor('demo')}">${x(t.nav.demo)}</a>
 <a href="${anchor('skills')}">${x(t.nav.skills)}</a>
 ${projects.length ? `<a href="${u(site.routes.projects[lang])}">${x(t.nav.projects)}</a>\n` : ''}<a href="${anchor('about')}">${x(t.nav.about)}</a>
 <a href="${anchor('contact')}">${x(t.nav.contact)}</a>
@@ -60,18 +63,19 @@ ${projects.length ? `<a href="${u(site.routes.projects[lang])}">${x(t.nav.projec
 ${site.languages.map((l) => `<a href="${u(page.paths[l])}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''} aria-label="${{ fr: 'FR, français', pt: 'PT, português', en: 'EN, English' }[l]}">${l.toUpperCase()}</a>`).join('\n')}
 </nav>
 </header>
-</div>
+<div class="folha">
 <main id="conteudo" tabindex="-1">
 ${page.body}
 </main>
-<footer class="escuro">
+<footer>
 <div class="rodape wrap">
 <p>APL Consulting</p>
 <nav aria-label="${x(t.nav.legalNav)}"><ul>
 ${['legal', 'privacy', 'terms'].map((k) => `<li><a href="${u(site.routes[k][lang])}"${page.id === k ? ' aria-current="page"' : ''}>${x(t[k].title)}</a></li>`).join('\n')}
 </ul></nav>
 </div>
-</footer>${page.dialog ?? ''}
+</footer>
+</div>${page.dialog ?? ''}
 </body>
 </html>
 `;
@@ -89,51 +93,56 @@ export function home(c) {
   const x = (s) => typeset(s, lang);
   const h = t.home;
   const mail = `href="mailto:${site.email}" data-mail`;
-  const lane = (l, auto) => `<div class="via eixo">
-<div class="a"><h3>${x(l.title)}</h3><p>${x(l.text)}</p></div>
-<ol class="passos b">
-${l.steps.map((s, i) => `<li${auto && i ? ' class="auto"' : ''}>${x(s)}</li>`).join('\n')}
-</ol>
-</div>`;
+  const d = h.demo;
+  const start = { qty: 12, product: 0, day: 1 };
+  const doc = documents(d, start);
+  const out = (k, tag = 'span', cls = '') => `<${tag}${cls ? ` class="${cls}"` : ''} data-campo="${k}">${x(doc[k])}</${tag}>`;
+  const select = (name, label, options, chosen) => `<select name="${name}" aria-label="${x(label)}" autocomplete="off" disabled>${options.map((o, i) => `<option${i === chosen ? ' selected' : ''}>${x(o)}</option>`).join('')}</select>`;
+  // Os dados levam já a tipografia do idioma, para o texto não mudar ao iniciar.
+  const data = JSON.stringify(d).replace(/'/g, '’').replace(/</g, '\\u003c');
   return {
     title: h.title,
     description: h.description,
-    body: `<div class="escuro">
-<section class="abertura wrap">
-<h1>${x(h.h1)}</h1>
-<div class="eixo"><div class="b">
-<p class="lead">${x(h.lead)}</p>
-<div class="acoes"><a class="botao botao-azul" href="#skills">${x(h.see)}</a></div>
-</div></div>
-</section>
-<section class="percurso wrap" aria-labelledby="percurso">
-<h2 id="percurso">${x(h.flow.title)}</h2>
-${lane(h.flow.manual, false)}
-${lane(h.flow.linked, true)}
-</section>
+    body: `<section class="abertura" id="demo"><div class="wrap">
+<h1>${h.h1.map((s) => `<span>${x(s)}</span>`).join(' ')}</h1>
+<form class="frase" data-demo>${x(d.parts[0])} <input type="number" aria-label="${x(d.labels[0])}" name="qty" min="1" max="999" value="${start.qty}" inputmode="numeric" autocomplete="off" disabled> ${select('product', d.labels[1], d.products.map((p) => p.many), start.product)} ${x(d.parts[1])} ${select('day', d.labels[2], d.days, start.day)}</form>
+<p class="ajuda">${x(d.intro)}</p>
+</div></section>
+<div class="wrap">
+<div class="documentos">
+<section><h2>${x(d.sheet.title)}</h2>
+<table><thead><tr>${d.sheet.cols.map((k) => `<th scope="col">${x(k)}</th>`).join('')}</tr></thead><tbody>
+<tr><td>${x(d.products[1].many)}</td><td>4</td><td>${x(d.days[0])}</td></tr>
+<tr><td>${x(d.products[2].many)}</td><td>2</td><td>${x(d.days[0])}</td></tr>
+<tr class="nova"><td>${out('folha-produto')}</td><td>${out('folha-qtd')}</td><td>${out('folha-dia')}</td></tr>
+</tbody></table></section>
+<section><h2>${x(d.stock.title)}</h2>${out('stock-num', 'span', 'numero')}<p>${out('stock-nota')}</p></section>
+<section><h2>${x(d.note.title)}</h2><div class="guia">${out('guia-num', 'span', 'numero')}<p><strong>${out('guia-produto')}</strong>${out('guia-dia')}</p></div></section>
+<section><h2>${x(d.message.title)}</h2><p class="carta" aria-live="polite">${out('mensagem')}</p></section>
 </div>
-<section class="seccao wrap eixo" id="skills">
-<h2 class="a">${x(h.skills.title)}</h2>
-<ul class="lista b">
+<p class="nota">${x(d.disclaimer)}</p>
+</div>
+<script type="application/json" id="demo-dados">${data}</script>
+<section class="verbos wrap" id="skills">
+<h2>${x(h.skills.title)}</h2>
+<ul>
 ${h.skills.items.map((s) => `<li><h3>${x(s.title)}</h3><p>${x(s.text)}</p></li>`).join('\n')}
 </ul>
 </section>
-${projects.length ? `<section class="seccao wrap eixo" id="projects">
-<h2 class="a">${x(t.projects.title)}</h2>
-<div class="b">${projectList(c, projects.slice(0, 3), 3)}${projects.length > 3 ? `\n<p><a href="${c.u(site.routes.projects[lang])}">${x(t.projects.all)}</a></p>` : ''}</div>
+${projects.length ? `<section class="projetos wrap" id="projects">
+<h2>${x(t.projects.title)}</h2>
+${projectList(c, projects.slice(0, 3), 3)}${projects.length > 3 ? `\n<p><a href="${c.u(site.routes.projects[lang])}">${x(t.projects.all)}</a></p>` : ''}
 </section>
-` : ''}<section class="tese" id="about"><div class="seccao wrap">
+` : ''}<section class="sobre" id="about"><div class="wrap">
 <h2>${x(h.about.title)}</h2>
-<div class="eixo"><p class="b">${x(h.about.text)}</p></div>
+<p>${x(h.about.text)}</p>
 </div></section>
-<section class="contacto" id="contact"><div class="seccao wrap eixo">
-<h2 class="a">${x(h.contact.title)}</h2>
-<div class="b" data-contacto>
+<section class="contacto" id="contact"><div class="wrap" data-contacto>
+<h2>${x(h.contact.title)}</h2>
 <p class="texto">${x(h.contact.text)}</p>
 <span class="endereco">${site.email}</span>
 <div class="acoes"><a class="botao botao-branco" ${mail}>${x(t.copy.write)}</a>${copyButton(t, x, 'botao-linha')}</div>
 <p class="estado" role="status"></p>
-</div>
 </div></section>`,
     dialog: `
 <dialog data-email data-contacto aria-labelledby="dialogo-titulo">
@@ -170,8 +179,8 @@ export function textPage(c, id) {
   return {
     title: `${doc.title} | APL Consulting`,
     description: doc.description,
-    body: `<div class="escuro"><div class="titulo wrap"><h1>${x(doc.title)}</h1></div></div>
-<div class="corpo seccao wrap">
+    body: `<div class="faixa"><div class="titulo wrap"><h1>${x(doc.title)}</h1></div></div>
+<div class="corpo wrap">
 ${sections.map((s) => `<section class="eixo">
 <h2 class="a">${x(s.title)}</h2>
 <div class="b">${(s.text ?? []).map((p) => `<p>${fill(p)}</p>`).join('\n')}${s.rows.length ? `<dl class="ficha">
@@ -187,8 +196,8 @@ export function projectIndex(c) {
   return {
     title: t.projects.pageTitle,
     description: t.projects.description,
-    body: `<div class="escuro"><div class="titulo wrap"><h1>${typeset(t.projects.title, lang)}</h1></div></div>
-<div class="seccao wrap eixo"><div class="b">${projectList(c, projects, 2)}</div></div>`,
+    body: `<div class="faixa"><div class="titulo wrap"><h1>${typeset(t.projects.title, lang)}</h1></div></div>
+<div class="corpo wrap"><div class="b">${projectList(c, projects, 2)}</div></div>`,
   };
 }
 
@@ -201,8 +210,8 @@ export function projectPage(c, p) {
   return {
     title: `${p.title[lang]} | APL Consulting`,
     description: p.summary[lang],
-    body: `<div class="escuro"><div class="titulo wrap"><h1>${x(p.title[lang])}</h1><p>${x(p.summary[lang])}</p></div></div>
-<article class="corpo seccao wrap">
+    body: `<div class="faixa"><div class="titulo wrap"><h1>${x(p.title[lang])}</h1><p>${x(p.summary[lang])}</p></div></div>
+<article class="corpo wrap">
 ${p.image ? `<figure><img src="${u(p.image.src)}" width="${p.image.width}" height="${p.image.height}" alt="${x(p.image.alt[lang])}"></figure>\n` : ''}<section class="eixo"><h2 class="a">${x(f.types[p.type])}</h2>${rows.length ? `<dl class="ficha b">${rows.map(([k, v]) => `<dt>${x(k)}</dt><dd>${x(v)}</dd>`).join('')}</dl>` : ''}</section>
 ${parts.map((k) => `<section class="eixo"><h2 class="a">${x(f[k])}</h2><div class="b">${[].concat(p[k][lang]).map((s) => `<p>${x(s)}</p>`).join('')}</div></section>`).join('\n')}
 ${p.link ? `<section class="eixo"><p class="b"><a href="${p.link}">${x(f.link)}</a></p></section>` : ''}
@@ -227,8 +236,8 @@ export function notFound(c) {
 <link rel="icon" href="${u('/favicon.ico')}" sizes="48x48">
 <link rel="stylesheet" href="${u('/assets/site.css')}?v=${c.version}">
 </head>
-<body class="escuro">
-<main class="wrap seccao">
+<body>
+<main class="wrap titulo escuro" style="max-width:none;min-height:100vh;grid-column:1/-1">
 <img src="${u('/assets/logo.webp')}" width="148" height="80" alt="APL Consulting">
 <h1>404</h1>
 <ul class="lista">

@@ -24,17 +24,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=21c98b0d">
-<script src="/assets/site.js?v=21c98b0d" defer></script>
+<link rel="preload" href="/assets/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=8af9f659">
+<script src="/assets/site.js?v=8af9f659" defer></script>
+<script type="module" src="/assets/demo.js?v=8af9f659"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"APL Consulting","url":"https://apl-consulting.com/","inLanguage":["fr-FR","pt-PT","en"]}</script>
 </head>
 <body>
 <a class="saltar" href="#conteudo">Aller au contenu</a>
-<div class="escuro">
-<header class="topo wrap">
+<header class="lado escuro">
 <a class="marca" href="/" aria-label="APL Consulting, page d’accueil"><img src="/assets/logo.webp" width="148" height="80" alt=""></a>
 <nav class="menu" aria-label="Navigation principale">
+<a href="#demo">Exemple</a>
 <a href="#skills">Compétences</a>
 <a href="#about">À propos</a>
 <a href="#contact">Contact</a>
@@ -45,61 +47,49 @@
 <a href="/en/" lang="en" hreflang="en" aria-label="EN, English">EN</a>
 </nav>
 </header>
-</div>
+<div class="folha">
 <main id="conteudo" tabindex="-1">
-<div class="escuro">
-<section class="abertura wrap">
-<h1>Des systèmes qui communiquent entre eux et suppriment les tâches répétitives.</h1>
-<div class="eixo"><div class="b">
-<p class="lead">Développement logiciel, intégration de systèmes et automatisation de processus.</p>
-<div class="acoes"><a class="botao botao-azul" href="#skills">Voir les compétences</a></div>
-</div></div>
-</section>
-<section class="percurso wrap" aria-labelledby="percurso">
-<h2 id="percurso">Exemple : la même commande, avant et après</h2>
-<div class="via eixo">
-<div class="a"><h3>À la main</h3><p>Une personne ressaisit les mêmes données dans chaque outil.</p></div>
-<ol class="passos b">
-<li>Lire l’e-mail</li>
-<li>Copier dans le tableur</li>
-<li>Ressaisir en gestion</li>
-<li>Prévenir le client</li>
-</ol>
+<section class="abertura" id="demo"><div class="wrap">
+<h1><span>Saisir</span> <span>une seule fois.</span></h1>
+<form class="frase" data-demo>Commande de <input type="number" aria-label="Quantité" name="qty" min="1" max="999" value="12" inputmode="numeric" autocomplete="off" disabled> <select name="product" aria-label="Produit" autocomplete="off" disabled><option selected>roulements</option><option>filtres</option><option>courroies</option></select> à livrer <select name="day" aria-label="Jour de livraison" autocomplete="off" disabled><option>lundi</option><option selected>mardi</option><option>jeudi</option></select></form>
+<p class="ajuda">Logiciel, intégration de systèmes et automatisation. Modifiez la commande : les quatre documents suivent.</p>
+</div></section>
+<div class="wrap">
+<div class="documentos">
+<section><h2>Tableau des commandes</h2>
+<table><thead><tr><th scope="col">Produit</th><th scope="col">Quantité</th><th scope="col">Livraison</th></tr></thead><tbody>
+<tr><td>filtres</td><td>4</td><td>lundi</td></tr>
+<tr><td>courroies</td><td>2</td><td>lundi</td></tr>
+<tr class="nova"><td><span data-campo="folha-produto">roulements</span></td><td><span data-campo="folha-qtd">12</span></td><td><span data-campo="folha-dia">mardi</span></td></tr>
+</tbody></table></section>
+<section><h2>Stock</h2><span class="numero" data-campo="stock-num">28</span><p><span data-campo="stock-nota">40 en magasin, moins 12 pour cette commande.</span></p></section>
+<section><h2>Bon de livraison</h2><div class="guia"><span class="numero" data-campo="guia-num">12</span><p><strong><span data-campo="guia-produto">roulements</span></strong><span data-campo="guia-dia">Livraison mardi</span></p></div></section>
+<section><h2>Message au client</h2><p class="carta" aria-live="polite"><span data-campo="mensagem">Bonjour. Votre commande, 12 roulements, arrive mardi.</span></p></section>
 </div>
-<div class="via eixo">
-<div class="a"><h3>Avec intégration</h3><p>Une personne valide. Le système réalise les trois étapes en bleu.</p></div>
-<ol class="passos b">
-<li>Valider la commande</li>
-<li class="auto">Tableur à jour</li>
-<li class="auto">Gestion à jour</li>
-<li class="auto">Client prévenu</li>
-</ol>
+<p class="nota">Démonstration avec des données d’exemple. Rien n’est envoyé ni enregistré.</p>
 </div>
-</section>
-</div>
-<section class="seccao wrap eixo" id="skills">
-<h2 class="a">Compétences</h2>
-<ul class="lista b">
-<li><h3>Analyse et architecture</h3><p>Étude de systèmes existants, choix des technologies et conception de la solution.</p></li>
-<li><h3>Développement et intégration</h3><p>Applications, liaison entre systèmes, automatisation de processus et migration de données.</p></li>
-<li><h3>Diagnostic et maintenance</h3><p>Résolution de problèmes techniques à distance et maintenance préventive.</p></li>
+<script type="application/json" id="demo-dados">{"intro":"Logiciel, intégration de systèmes et automatisation. Modifiez la commande : les quatre documents suivent.","parts":["Commande de","à livrer","."],"labels":["Quantité","Produit","Jour de livraison"],"products":[{"one":"roulement","many":"roulements","stock":40},{"one":"filtre","many":"filtres","stock":18},{"one":"courroie","many":"courroies","stock":9}],"days":["lundi","mardi","jeudi"],"sheet":{"title":"Tableau des commandes","cols":["Produit","Quantité","Livraison"]},"stock":{"title":"Stock","enough":"{before} en magasin, moins {qty} pour cette commande.","missing":"Il en manque {n}. La demande au fournisseur est préparée."},"note":{"title":"Bon de livraison","when":"Livraison {day}"},"message":{"title":"Message au client","text":"Bonjour. Votre commande, {goods}, arrive {day}."},"disclaimer":"Démonstration avec des données d’exemple. Rien n’est envoyé ni enregistré."}</script>
+<section class="verbos wrap" id="skills">
+<h2>Compétences</h2>
+<ul>
+<li><h3>Analyser</h3><p>Étude de systèmes existants, choix des technologies et conception de la solution.</p></li>
+<li><h3>Développer</h3><p>Applications, liaison entre systèmes, automatisation de processus et migration de données.</p></li>
+<li><h3>Maintenir</h3><p>Résolution de problèmes techniques à distance et maintenance préventive.</p></li>
 </ul>
 </section>
-<section class="tese" id="about"><div class="seccao wrap">
+<section class="sobre" id="about"><div class="wrap">
 <h2>Un projet indépendant de systèmes numériques et d’automatisation.</h2>
-<div class="eixo"><p class="b">APL Consulting est développé depuis la région Provence-Alpes-Côte d’Azur. Ce site présente ses compétences.</p></div>
+<p>APL Consulting est développé depuis la région Provence-Alpes-Côte d’Azur. Ce site présente ses compétences.</p>
 </div></section>
-<section class="contacto" id="contact"><div class="seccao wrap eixo">
-<h2 class="a">Contact</h2>
-<div class="b" data-contacto>
+<section class="contacto" id="contact"><div class="wrap" data-contacto>
+<h2>Contact</h2>
 <p class="texto">Pour toute question sur le projet ou sur ce site.</p>
 <span class="endereco">contact@apl-consulting.com</span>
 <div class="acoes"><a class="botao botao-branco" href="mailto:contact@apl-consulting.com" data-mail>Écrire un e-mail</a><button type="button" class="botao botao-linha" data-copiar data-ok="Adresse copiée." data-falha="La copie n’a pas fonctionné. L’adresse est sélectionnée pour que vous puissiez la copier vous-même." hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6h10v10H6z"/><path d="M12 3.5V2H2v10h1.5"/></svg>Copier l’adresse</button></div>
 <p class="estado" role="status"></p>
-</div>
 </div></section>
 </main>
-<footer class="escuro">
+<footer>
 <div class="rodape wrap">
 <p>APL Consulting</p>
 <nav aria-label="Informations légales"><ul>
@@ -109,6 +99,7 @@
 </ul></nav>
 </div>
 </footer>
+</div>
 <dialog data-email data-contacto aria-labelledby="dialogo-titulo">
 <h2 id="dialogo-titulo">Votre messagerie ne s’est pas ouverte ?</h2>
 <p>Copiez l’adresse et écrivez-nous depuis votre messagerie habituelle.</p>

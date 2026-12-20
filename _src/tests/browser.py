@@ -114,15 +114,22 @@ with sync_playwright() as p:
     # Teclado
     for w in (360, 1440):
         pg.set_viewport_size({'width': w, 'height': 900}); pg.goto(base + '/pt/')
-        n = pg.evaluate("[...document.querySelectorAll('a[href],button')].filter(e => e.checkVisibility()).length"); order = []
+        n = pg.evaluate("[...document.querySelectorAll('a[href],button,input,select')].filter(e => e.checkVisibility()).length"); order = []
         for _ in range(n):
             pg.keyboard.press('Tab')
-            order.append(pg.evaluate('''() => { const e = document.activeElement, s = getComputedStyle(e), r = e.getBoundingClientRect(); return [e.textContent.trim() || e.ariaLabel, s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, r.top >= -1 && r.bottom <= innerHeight + 1, r.height] }'''))
+            order.append(pg.evaluate('''() => { const e = document.activeElement, s = getComputedStyle(e), r = e.getBoundingClientRect(); return [e.name || e.textContent.trim() || e.ariaLabel, s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, r.top >= -1 && r.bottom <= innerHeight + 1, r.height] }'''))
         check(len({i for i, o in enumerate(order) if o[0]}) == n and order[0][0] == 'Saltar para o conteúdo', f'Tab percorre os {n} controlos a {w}', order)
         check(all(o[1] for o in order), f'foco visível a {w}', [o for o in order if not o[1]])
         check(all(o[2] for o in order), f'foco dentro do ecrã a {w}', [o for o in order if not o[2]])
         check(all(o[3] >= 24 for o in order), f'alvos de toque a {w}', [o for o in order if o[3] < 24])
     pg.goto(base + '/pt/'); pg.keyboard.press('Tab'); pg.keyboard.press('Enter'); check(pg.evaluate('document.activeElement.id') == 'conteudo', 'saltar para o conteúdo')
+    # Demonstração
+    for l in site['languages']:
+        d = json.loads((ROOT / f'_src/content/{l}.json').read_text())['home']['demo']; pg.goto(base + R['home'][l]); get = lambda k: pg.inner_text(f'[data-campo="{k}"]')
+        pg.fill('[name=qty]', '1'); pg.select_option('[name=product]', index=1); pg.select_option('[name=day]', index=2)
+        check((get('folha-qtd'), get('stock-num'), get('guia-produto')) == ('1', '17', d['products'][1]['one']) and d['days'][2] in get('mensagem'), f'demonstração atualiza os documentos ({l})')
+        pg.fill('[name=qty]', '25'); check(get('stock-num') == '0' and '7' in get('stock-nota'), f'demonstração assinala a falta de stock ({l})', get('stock-nota'))
+        pg.fill('[name=qty]', ''); pg.press('[name=qty]', 'Tab'); check(get('folha-qtd') == '1', f'demonstração corrige valores inválidos ({l})')
     # Contacto
     for l in site['languages']:
         t = json.loads((ROOT / f'_src/content/{l}.json').read_text())['copy']; norm = lambda s: s.replace('’', "'").replace('\u00a0', ' ')

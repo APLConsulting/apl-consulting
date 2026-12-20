@@ -15,6 +15,7 @@ Site estático em francês, português e inglês, publicado pelo GitHub Pages a 
 | `_src/templates.mjs` | Estrutura HTML das páginas |
 | `_src/build.mjs` | Gerador, sem dependências |
 | `_src/tests/browser.py` | Validação num Chrome real |
+| `assets/demo.js` | Demonstração da página inicial, usada também pelo gerador |
 | `assets/` | CSS, JavaScript, tipo de letra e imagens |
 | `logo-apl-branco.png` | Logótipo original, intocado |
 
@@ -56,4 +57,4 @@ Sem projetos publicados não existe página, ligação no menu nem entrada no si
 5. Obter autorização expressa para o merge.
 
 `CNAME`, DNS e serviços de email não fazem parte deste processo e não devem ser alterados.
-O tipo de letra Archivo tem licença SIL OFL 1.1 (`assets/archivo-OFL.txt`).
+O tipo de letra Sofia Sans tem licença SIL OFL 1.1 (`assets/sofia-sans-OFL.txt`).

@@ -56,7 +56,7 @@ projects.sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 if (errors.length) fail(errors);
 
 // 3. Páginas.
-const version = createHash('sha256').update(readFileSync(join(ROOT, 'assets/site.css'))).update(readFileSync(join(ROOT, 'assets/site.js'))).digest('hex').slice(0, 8);
+const version = createHash('sha256').update(readFileSync(join(ROOT, 'assets/site.css'))).update(readFileSync(join(ROOT, 'assets/site.js'))).update(readFileSync(join(ROOT, 'assets/demo.js'))).digest('hex').slice(0, 8);
 const projectPath = (p, l) => `${site.routes.projects[l]}${p.slug}/`;
 // Dados exigidos em cada regime de identificação do editor.
 const legalModes = { identified: ['name', 'address', 'phone', 'hostPhone'], anonymous: ['name', 'hostPhone'] };
