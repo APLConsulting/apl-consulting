@@ -44,6 +44,12 @@ python3 -m http.server 8000      # pré-visualização em http://localhost:8000
 Os textos escrevem-se com apóstrofo simples. O gerador converte-o em tipográfico e trata os espaços do francês.
 Travessões e emojis fazem falhar a geração.
 
+## Cruz de Malta
+
+Geometria e movimento em `_src/desenhos.mjs` e `assets/desenhos.js`. Uma volta da manivela dá 60° de cruz, com 120° de acionamento e 240° de repouso.
+Em contacto, o rolete rola sem deslizar na face da ranhura que empurra a cruz (hipótese: carga resistente constante). Fora de contacto acompanha a manivela.
+`node _src/tests/mecanismo.mjs` confirma tudo isto.
+
 ## Adicionar um projeto
 
 Sem projetos publicados não existe página, ligação no menu nem entrada no sitemap. Ver `_src/content/projects/README.md`.

@@ -45,7 +45,7 @@
       ]
     },
     "mechanism": {
-      "label": "Dessin technique d'une croix de Malte à six positions, avec sa manivelle et son disque de verrouillage",
+      "label": "Dessin technique d'une croix de Malte à six positions : manivelle à axe fixe, maneton excentré avec galet, disque de verrouillage et croix à six rainures. 120° d'entraînement et 240° de repos par tour",
       "name": "Croix de Malte à six positions",
       "text": "Chaque tour de manivelle avance la croix d'exactement 60° puis la verrouille jusqu'au tour suivant. Un bon processus automatique fonctionne ainsi.",
       "step": "Avancer d'une étape"

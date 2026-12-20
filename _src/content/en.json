@@ -45,7 +45,7 @@
       ]
     },
     "mechanism": {
-      "label": "Technical drawing of a six-position Geneva drive, with its crank and locking disc",
+      "label": "Technical drawing of a six-position Geneva drive: crank on a fixed axis, eccentric pin with roller, locking disc and wheel with six slots. 120° of drive and 240° of dwell per turn",
       "name": "Six-position Geneva drive",
       "text": "Each turn of the crank moves the wheel exactly 60° and locks it until the next turn. A good automated process works the same way.",
       "step": "Advance one step"

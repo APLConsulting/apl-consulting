@@ -45,7 +45,7 @@
       ]
     },
     "mechanism": {
-      "label": "Desenho técnico de uma cruz de Malta de seis posições, com a manivela e o disco de travamento",
+      "label": "Desenho técnico de uma cruz de Malta de seis posições: manivela com eixo fixo, pino excêntrico com rolete, disco de bloqueio e cruz com seis ranhuras. 120° de acionamento e 240° de repouso por volta",
       "name": "Cruz de Malta de seis posições",
       "text": "Cada volta da manivela avança a cruz exatamente 60° e trava-a até à volta seguinte. Um bom processo automático funciona assim.",
       "step": "Avançar um passo"

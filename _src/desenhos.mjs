@@ -1,53 +1,72 @@
 // Traçado dos desenhos técnicos em SVG, a partir das medidas reais de cada peça.
-import { A, R_CRUZ, R_MANIVELA, cruz } from '../assets/desenhos.js';
+import { A, R_CRUZ, R_MANIVELA, R_ROLETE, cruz, rolete } from '../assets/desenhos.js';
 
 const rad = (g) => (g * Math.PI) / 180;
 const n = (v) => String(Math.round(v * 100) / 100);
 const pt = (r, g) => `${n(r * Math.cos(rad(g)))} ${n(r * Math.sin(rad(g)))}`;
 
-const PINO = 21;
-const MEIA_RANHURA = 23;
-const RAIO_TRAVA = 138; // arco da cruz onde o disco a trava
-const RAIO_DISCO = 134;
+const MEIA_RANHURA = R_ROLETE + 0.5; // ajuste nominal, com a folga mínima de desenho
+const R_EXTERIOR = R_CRUZ + 6; // a face útil vai até R_CRUZ; daí para fora é o chanfro de entrada
+const CHANFRO = 6;
+const RAIO_TRAVA = 138; // arco côncavo da cruz
+const RAIO_DISCO = 136; // disco de bloqueio, com folga de funcionamento
+const PINO = 11;
 
 // Contorno da cruz, centrado em 0,0, com uma ranhura em 0 graus.
 function contornoCruz() {
-  const borda = (Math.asin(MEIA_RANHURA / R_CRUZ) * 180) / Math.PI;
-  const trava = (Math.acos((A * A + R_CRUZ * R_CRUZ - RAIO_TRAVA ** 2) / (2 * A * R_CRUZ)) * 180) / Math.PI;
-  const fundo = A - R_MANIVELA - 2;
+  const boca = MEIA_RANHURA + CHANFRO;
+  const borda = Math.asin(boca / R_EXTERIOR) / rad(1);
+  const trava = Math.acos((A * A + R_EXTERIOR ** 2 - RAIO_TRAVA ** 2) / (2 * A * R_EXTERIOR)) / rad(1);
+  const fundo = A - R_MANIVELA - 1;
+  const h = n(MEIA_RANHURA);
+  const e = n(R_EXTERIOR);
   let d = '';
   for (let k = 0; k < 6; k++) {
     const g = k * 60;
     const lado = (s, r) => { const a = rad(g); return `${n(r * Math.cos(a) - s * Math.sin(a))} ${n(r * Math.sin(a) + s * Math.cos(a))}`; };
-    const fora = R_CRUZ * Math.cos(rad(borda));
-    d += `${k ? 'L' : 'M'}${lado(-MEIA_RANHURA, fora)}L${lado(-MEIA_RANHURA, fundo)}A${MEIA_RANHURA} ${MEIA_RANHURA} 0 0 0 ${lado(MEIA_RANHURA, fundo)}L${lado(MEIA_RANHURA, fora)}`;
-    d += `A${n(R_CRUZ)} ${n(R_CRUZ)} 0 0 1 ${pt(R_CRUZ, g + 30 - trava)}A${RAIO_TRAVA} ${RAIO_TRAVA} 0 0 0 ${pt(R_CRUZ, g + 30 + trava)}A${n(R_CRUZ)} ${n(R_CRUZ)} 0 0 1 ${pt(R_CRUZ, g + 60 - borda)}`;
+    const fora = R_EXTERIOR * Math.cos(rad(borda));
+    d += `${k ? 'L' : 'M'}${lado(-boca, fora)}L${lado(-MEIA_RANHURA, R_CRUZ)}L${lado(-MEIA_RANHURA, fundo)}A${h} ${h} 0 0 0 ${lado(MEIA_RANHURA, fundo)}L${lado(MEIA_RANHURA, R_CRUZ)}L${lado(boca, fora)}`;
+    d += `A${e} ${e} 0 0 1 ${pt(R_EXTERIOR, g + 30 - trava)}A${RAIO_TRAVA} ${RAIO_TRAVA} 0 0 0 ${pt(R_EXTERIOR, g + 30 + trava)}A${e} ${e} 0 0 1 ${pt(R_EXTERIOR, g + 60 - borda)}`;
   }
   return `${d}Z`;
 }
 
-// Disco de travamento: aberto do lado do pino, para deixar passar a cruz.
+// Disco de bloqueio: aberto do lado do pino, para deixar passar as pontas da cruz.
 function contornoDisco() {
-  const folga = R_CRUZ + 5;
-  const g = (Math.acos((A * A + RAIO_DISCO ** 2 - folga ** 2) / (2 * A * RAIO_DISCO)) * 180) / Math.PI;
+  const folga = R_EXTERIOR + 4;
+  const g = Math.acos((A * A + RAIO_DISCO ** 2 - folga ** 2) / (2 * A * RAIO_DISCO)) / rad(1);
   return `M${pt(RAIO_DISCO, g)}A${RAIO_DISCO} ${RAIO_DISCO} 0 1 1 ${pt(RAIO_DISCO, -g)}A${n(folga)} ${n(folga)} 0 0 0 ${pt(RAIO_DISCO, g)}Z`;
 }
+export const contornos = { cruz: contornoCruz, disco: contornoDisco };
 
-const furo = (r, chave) => `M${n(-r)} 0A${r} ${r} 0 1 1 ${n(r)} 0A${r} ${r} 0 1 1 ${n(-r)} 0Z${chave ? `M${-chave} ${-r + 4}V${-r - chave}H${chave}V${-r + 4}Z` : ''}`;
+// Veio com chaveta: roda com a peça, em torno de um centro que não se move.
+const veio = (r, c) => `<circle class="veio" r="${r}"/><path class="chaveta" d="M${-c} ${-r + c}V${-r - c}H${c}V${-r + c}Z"/>`;
+const centro = (r) => `M${-r} 0H${r}M0 ${-r}V${r}`;
 
 export function mecanismo(rotulo) {
   // O eixo entre centros tem a inclinação das letras do logótipo: 13,8 graus.
   const eixo = -90 + 13.8;
-  const inicial = 180;
-  const arco = R_CRUZ + 34;
+  const inicial = -180;
+  const arco = R_CRUZ + 36;
+  const O = [A * Math.cos(rad(eixo)), A * Math.sin(rad(eixo))];
+  const R = R_MANIVELA;
+  // Pontos do percurso do pino, medidos a partir do centro da manivela.
+  const no = (g, r = R) => `${n(A + r * Math.cos(rad(g)))} ${n(r * Math.sin(rad(g)))}`;
+  const rotuloEm = (x, y, texto) => `<text class="cota" x="${n(x)}" y="${n(y)}">${texto}</text>`;
   return `<svg class="mecanismo" data-mecanismo viewBox="-405 -652 800 1072" role="img" aria-label="${rotulo}">
 <g transform="rotate(${eixo})">
-<g class="eixos"><path d="M${n(-R_CRUZ - 40)} 0H${n(A + R_MANIVELA + 62)}M0 ${n(-R_CRUZ - 40)}V${n(R_CRUZ + 40)}M${A} ${-R_MANIVELA - 50}V${R_MANIVELA + 50}"/><circle cx="${A}" r="${n(R_MANIVELA)}"/></g>
-<g transform="translate(${A} 0) scale(-1 1)"><g data-manivela transform="rotate(${inicial})"><path class="braco" d="M0 -44L${n(R_MANIVELA)} -34A34 34 0 0 1 ${n(R_MANIVELA)} 34L0 44Z"/><path class="disco" d="${contornoDisco()}"/><circle class="pino" cx="${n(R_MANIVELA)}" r="${PINO}"/><path class="vazio" d="${furo(34, 9)}"/></g></g>
-<g data-cruz transform="rotate(${n(cruz(inicial))})"><path class="cruz" d="${contornoCruz()}"/><circle class="cubo" r="92"/><path class="vazio" d="${furo(44, 11)}"/><path class="marca-roda" d="M118 68l46 26"/></g>
-<g class="cotas"><path d="M${pt(arco, 120)}A${n(arco)} ${n(arco)} 0 0 1 ${pt(arco, 180)}M${pt(R_CRUZ + 12, 120)}L${pt(arco + 14, 120)}M${pt(R_CRUZ + 12, 180)}L${pt(arco + 14, 180)}"/></g>
+<path class="eixos" d="M${n(-R_CRUZ - 40)} 0H${n(A + R + 62)}M0 ${n(-R_CRUZ - 40)}V${n(R_CRUZ + 40)}M${A} ${-R - 50}V${R + 50}"/>
+<path class="repouso" d="M${no(-120)}A${n(R)} ${n(R)} 0 1 1 ${no(120)}"/>
+<g transform="translate(${A} 0) scale(-1 1)"><g data-manivela transform="rotate(${inicial})"><path class="braco" d="M0 -46L${n(R)} -37A37 37 0 0 1 ${n(R)} 37L0 46Z"/><path class="disco" d="${contornoDisco()}"/>${veio(34, 8)}</g></g>
+<g data-cruz transform="rotate(${n(cruz(inicial))})"><path class="cruz" d="${contornoCruz()}"/><circle class="cubo" r="92"/>${veio(44, 10)}<path class="marca-roda" d="M90 52l26 15"/></g>
+<path class="acionamento" d="M${no(120)}A${n(R)} ${n(R)} 0 0 1 ${no(240)}M${no(120, R - 13)}L${no(120, R + 13)}M${no(240, R - 13)}L${no(240, R + 13)}"/>
+<g data-rolete transform="translate(${n(A + R)} 0) rotate(${n(rolete(inicial))})"><circle class="rolete" r="${R_ROLETE - 1}"/><path class="marca-rolete" d="M15 0H${R_ROLETE - 3}"/><circle class="pino" r="${PINO}"/><circle class="centro-pino" r="2.5"/></g>
+<path class="centros" d="${centro(15)}"/><path class="centros" transform="translate(${A} 0)" d="${centro(13)}"/>
+<path class="cotas" d="M${pt(arco, 120)}A${n(arco)} ${n(arco)} 0 0 1 ${pt(arco, 180)}M${pt(R_EXTERIOR + 8, 120)}L${pt(arco + 14, 120)}M${pt(R_EXTERIOR + 8, 180)}L${pt(arco + 14, 180)}"/>
 </g>
-<text class="cota" x="${n((arco + 30) * Math.cos(rad(150 + eixo)))}" y="${n((arco + 30) * Math.sin(rad(150 + eixo)))}">60°</text>
+${rotuloEm((arco + 30) * Math.cos(rad(150 + eixo)), (arco + 30) * Math.sin(rad(150 + eixo)), '60°')}
+${rotuloEm(-204, -372, '120°')}
+${rotuloEm(O[0] + (R + 46) * Math.cos(rad(-34)), O[1] + (R + 46) * Math.sin(rad(-34)), '240°')}
 </svg>`;
 }
 

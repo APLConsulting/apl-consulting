@@ -134,12 +134,13 @@ with sync_playwright() as p:
     ang = lambda g: round(g.evaluate("parseFloat(document.querySelector('[data-cruz]').getAttribute('transform').slice(7))"), 1)
     pg.goto(base + '/pt/'); seq = [ang(pg)]
     for _ in range(3): pg.click('[data-avancar]'); seq.append(ang(pg))
-    check(seq == [30, 90, 150, 210], 'cada passo avança exatamente 60 graus', seq)
+    check(seq == [-30, 30, 90, 150], 'cada passo avança exatamente 60 graus', seq)
+    r = subprocess.run(['node', str(ROOT / '_src/tests/mecanismo.mjs')], capture_output=True, text=True); check(r.returncode == 0, 'cinemática da cruz de Malta', r.stdout + r.stderr)
     for s in ('analise', 'manutencao', 'desenvolvimento'):
         pg.focus(f'[data-estado={s}]'); pg.keyboard.press('Enter')
         check(pg.get_attribute('[data-sistema]', 'data-sistema') == s and pg.eval_on_selector_all('[aria-pressed=true]', 'e => e.map(x => x.dataset.estado)') == [s], f'desenho muda para {s}')
-    mv = b.new_context(viewport={'width': 1440, 'height': 900}).new_page(); mv.goto(base + '/pt/'); mv.wait_for_timeout(4200)
-    check(ang(mv) == 90, 'o mecanismo dá um só passo ao abrir e para', ang(mv)); mv.wait_for_timeout(1500); check(ang(mv) == 90, 'sem movimento contínuo')
+    mv = b.new_context(viewport={'width': 1440, 'height': 900}).new_page(); mv.goto(base + '/pt/'); mv.wait_for_timeout(5600)
+    check(ang(mv) == 30, 'o mecanismo dá um só passo ao abrir e para', ang(mv)); mv.wait_for_timeout(1500); check(ang(mv) == 30, 'sem movimento contínuo')
     mv.close()
     # Contacto
     for l in site['languages']:
