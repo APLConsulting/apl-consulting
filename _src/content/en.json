@@ -12,7 +12,7 @@
   },
   "home": {
     "title": "APL Consulting | Digital systems and automation",
-    "description": "APL Consulting, an independent software, system integration and automation project in Provence-Alpes-Côte d'Azur, France. Non-commercial presentation.",
+    "description": "APL Consulting, an independent software, system integration and automation project in Provence-Alpes-Côte d'Azur, France.",
     "h1": "Systems that talk to each other and take over repetitive work.",
     "lead": "Software development, system integration and process automation.",
     "see": "See the expertise",
@@ -41,7 +41,7 @@
     },
     "about": {
       "title": "An independent project in digital systems and automation.",
-      "text": "APL Consulting is developed in Provence-Alpes-Côte d'Azur, France. This site presents its expertise, with no commercial purpose."
+      "text": "APL Consulting is developed in Provence-Alpes-Côte d'Azur, France. This site presents its expertise."
     },
     "contact": {
       "title": "Contact",

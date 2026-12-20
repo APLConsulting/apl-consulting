@@ -23,9 +23,8 @@ O GitHub Pages não publica pastas começadas por `_`, por isso `_src/` não fic
 
 ## Enquadramento
 
-A APL Consulting não está registada como empresa. O site é uma apresentação não comercial de competências e projetos:
-não oferece serviços, não procura clientes e não usa dados de registo. A lista `forbidden` em `_src/site.json` faz falhar
-a geração se esses termos voltarem aos textos. Só a alterar depois do registo da atividade.
+O site é uma apresentação de competências e projetos: não oferece serviços nem usa dados de registo. A lista `forbidden` em `_src/site.json` faz falhar
+a geração se voltarem aos textos termos incompatíveis com esse enquadramento.
 
 O editor é identificado em `_src/content/legal-data.json`, segundo o artigo 1-1 da lei n.º 2004-575 (LCEN):
 
@@ -49,7 +48,8 @@ Sem projetos publicados não existe página, ligação no menu nem entrada no si
 
 ## Antes de publicar
 
-1. Preencher `_src/content/legal-data.json`. Usar `false` nas linhas a não mostrar.
+1. Preencher `_src/content/legal-data.json`. O repositório é público: dados pessoais só com autorização (`personalDataAuthorized`).
+   `retention` descreve a prática real de conservação das mensagens, e `mailProvider` o fornecedor confirmado na configuração atual. Usar `false` nas linhas a não mostrar.
 2. `node _src/build.mjs --release` não pode dar erros.
 3. `python3 _src/tests/browser.py --axe caminho/axe.min.js` tem de passar.
 4. Confirmar no domínio real o `robots.txt`, o HTML servido e o email, porque pode existir um serviço intermédio que os altere.

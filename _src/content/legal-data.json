@@ -1,5 +1,7 @@
 {
   "_ajuda": "null = por confirmar (bloqueia --release). false = não mostrar a linha. mode: 'identified' (publica nome, morada e telefone) ou 'anonymous' (artigo 1-1, II, da LCEN: só o alojamento é obrigatório, name é facultativo). hostInformed só pode ser true se a identidade real tiver sido dada ao GitHub. Textos que mudam com o idioma: {\"fr\": \"\", \"pt\": \"\", \"en\": \"\"}.",
+  "_dadosPessoais": "Este repositório é público. Não escrever aqui nome, morada, telefone ou outros dados pessoais sem autorização do próprio. personalDataAuthorized só passa a true com essa autorização.",
+  "personalDataAuthorized": false,
   "mode": null,
   "hostInformed": null,
   "name": null,

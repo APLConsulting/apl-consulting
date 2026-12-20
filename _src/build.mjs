@@ -62,6 +62,9 @@ const projectPath = (p, l) => `${site.routes.projects[l]}${p.slug}/`;
 const legalModes = { identified: ['name', 'address', 'phone', 'hostPhone'], anonymous: ['name', 'hostPhone'] };
 if (legal.mode !== null && !legalModes[legal.mode]) fail(["legal-data.json: mode tem de ser 'identified', 'anonymous' ou null"]);
 const legalPending = ['mode', ...(legalModes[legal.mode] ?? []), 'controller', 'legalBasis', 'retention', 'mailProvider', 'intermediary', 'contentOwner'].filter((k) => legal[k] === null);
+// O repositório é público: dados pessoais só com autorização registada.
+const personal = ['name', 'address', 'phone', 'controller'].filter((k) => legal[k]);
+if (personal.length && legal.personalDataAuthorized !== true) fail([`legal-data.json: ${personal.join(', ')} preenchido sem personalDataAuthorized: true`]);
 if (legal.mode === 'identified') for (const k of legalModes.identified) if (legal[k] === false) legalPending.push(k);
 if (legal.mode === 'anonymous' && legal.hostInformed !== true) legalPending.push('hostInformed');
 if (legal.controller === false) legalPending.push('controller');
@@ -111,7 +114,7 @@ for (const [name, html] of files) {
   if (/\p{Extended_Pictographic}/u.test(html.replace(/[©®]/g, ''))) e('contém emoji');
   if ((html.match(/<h1[ >]/g) ?? []).length !== 1) e('tem de ter um único h1');
   if (/undefined|\[object/.test(html)) e('contém um valor indefinido');
-  // Termos incompatíveis com um site não comercial sem empresa registada (site.json, forbidden).
+  // Termos incompatíveis com o enquadramento do site (site.json, forbidden).
   const visible = html.replace(/[’]/g, "'").toLowerCase();
   for (const w of site.forbidden) if (new RegExp(`(^|[^\\p{L}])${w.toLowerCase().replace(/[/]/g, '\\/')}([^\\p{L}]|$)`, 'u').test(visible)) e(`termo não permitido "${w}"`);
   const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
