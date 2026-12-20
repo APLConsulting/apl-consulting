@@ -49,6 +49,7 @@ Travessões e emojis fazem falhar a geração.
 Geometria e movimento em `_src/desenhos.mjs` e `assets/desenhos.js`. Uma volta da manivela dá 60° de cruz, com 120° de acionamento e 240° de repouso.
 Em contacto, o rolete rola sem deslizar na face da ranhura que empurra a cruz (hipótese: carga resistente constante). Fora de contacto acompanha a manivela.
 `node _src/tests/mecanismo.mjs` confirma tudo isto.
+Botão, clique, toque e teclado chamam a mesma função `passo()`, com um ciclo em curso e no máximo outro em espera.
 
 ## Adicionar um projeto
 

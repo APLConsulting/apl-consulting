@@ -74,12 +74,26 @@ if (typeof document !== 'undefined') {
       colocar();
     };
     const passo = () => {
+      // Um ciclo em curso e, no máximo, outro em espera: os cliques a mais não se acumulam.
+      if (destino - rotacao > 360) return;
       destino += 360;
-      if (calmo.matches) { rotacao = destino; colocar(); return; }
+      if (calmo.matches) { cancelAnimationFrame(quadro); quadro = 0; velocidade = 0; rotacao = destino; colocar(); return; }
       if (!quadro) { anterior = performance.now(); quadro = requestAnimationFrame(andar); }
     };
     avancar.hidden = false;
     avancar.addEventListener('click', passo);
+    // A cruz e a manivela também respondem diretamente a clique, toque, Enter e espaço.
+    const pecas = mecanismo.querySelector('[data-pecas]');
+    mecanismo.setAttribute('role', 'group');
+    pecas.setAttribute('role', 'button');
+    pecas.setAttribute('tabindex', '0');
+    pecas.setAttribute('aria-label', avancar.textContent);
+    pecas.addEventListener('click', passo);
+    pecas.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      if (!e.repeat) passo();
+    });
     // Um único passo ao abrir a página mostra como funciona. Depois fica parado.
     if (!calmo.matches) setTimeout(() => { if (destino === -180) passo(); }, 900);
   }

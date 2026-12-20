@@ -74,6 +74,11 @@ main{margin-top:-1px} /* evita um fio claro entre os dois campos escuros */
 .mecanismo .pino{fill:var(--ardosia);stroke:var(--carvao);stroke-width:2.5}
 .mecanismo .centro-pino{fill:var(--branco)}
 .mecanismo .marca-rolete{fill:none;stroke:var(--azul);stroke-width:4}
+.mecanismo [role=button]{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* O contorno de foco não é desenhado em elementos internos do SVG: fica no próprio desenho */
+.mecanismo:has([role=button]:focus-visible){outline:3px solid currentColor;outline-offset:2px}
+.mecanismo [role=button]:focus-visible{outline:none}
+.mecanismo :is(.eixos,.cotas,.repouso,.acionamento,.centros){pointer-events:none}
 .mecanismo .marca-roda{fill:none;stroke:var(--branco);stroke-width:5}
 .mecanismo .cota{fill:var(--branco);font-size:30px;text-anchor:middle;dominant-baseline:middle}
 

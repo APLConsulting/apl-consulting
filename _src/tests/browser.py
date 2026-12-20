@@ -121,10 +121,10 @@ with sync_playwright() as p:
     # Teclado
     for w in (360, 1440):
         pg.set_viewport_size({'width': w, 'height': 900}); pg.goto(base + '/pt/')
-        n = pg.evaluate("[...document.querySelectorAll('a[href],button')].filter(e => e.checkVisibility()).length"); order = []
+        n = pg.evaluate("[...document.querySelectorAll('a[href],button,[role=button]')].filter(e => e.checkVisibility()).length"); order = []
         for _ in range(n):
             pg.keyboard.press('Tab')
-            order.append(pg.evaluate('''() => { const e = document.activeElement, s = getComputedStyle(e), r = e.getBoundingClientRect(); return [e.textContent.trim() || e.ariaLabel, s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, r.top >= -1 && r.bottom <= innerHeight + 1, r.height] }'''))
+            order.append(pg.evaluate('''() => { const e = document.activeElement, s = getComputedStyle(e.ownerSVGElement ?? e), r = e.getBoundingClientRect(); return [e.textContent.trim() || e.ariaLabel, s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, r.top >= -1 && r.bottom <= innerHeight + 1, r.height] }'''))
         check(len({i for i, o in enumerate(order) if o[0]}) == n and order[0][0] == 'Saltar para o conteúdo', f'Tab percorre os {n} controlos a {w}', order)
         check(all(o[1] for o in order), f'foco visível a {w}', [o for o in order if not o[1]])
         check(all(o[2] for o in order), f'foco dentro do ecrã a {w}', [o for o in order if not o[2]])
@@ -141,6 +141,20 @@ with sync_playwright() as p:
         check(pg.get_attribute('[data-sistema]', 'data-sistema') == s and pg.eval_on_selector_all('[aria-pressed=true]', 'e => e.map(x => x.dataset.estado)') == [s], f'desenho muda para {s}')
     mv = b.new_context(viewport={'width': 1440, 'height': 900}).new_page(); mv.goto(base + '/pt/'); mv.wait_for_timeout(5600)
     check(ang(mv) == 30, 'o mecanismo dá um só passo ao abrir e para', ang(mv)); mv.wait_for_timeout(1500); check(ang(mv) == 30, 'sem movimento contínuo')
+    # Interação direta: cruz, manivela, teclado, toque e cliques sucessivos
+    def em(g, s, toque=False):
+        r = g.evaluate("s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2] }", s); (g.touchscreen.tap if toque else g.mouse.click)(*r)
+    parado = lambda g, v: (g.wait_for_timeout(300), g.wait_for_function("v => Math.abs(parseFloat(document.querySelector('[data-cruz]').getAttribute('transform').slice(7)) - v) < .01", arg=v, timeout=12000), g.wait_for_timeout(2500), ang(g))[-1]
+    check(mv.evaluate("getComputedStyle(document.querySelector('[data-cruz]')).cursor") == 'pointer' and mv.evaluate("getComputedStyle(document.querySelector('.mecanismo')).cursor") != 'pointer', 'cursor muda só sobre as peças')
+    em(mv, '[data-cruz] .marca-roda'); check(parado(mv, 90) == 90, 'clique na cruz: um ciclo', ang(mv))
+    em(mv, '[data-manivela] .veio'); check(parado(mv, 150) == 150, 'clique na manivela: um ciclo', ang(mv))
+    for _ in range(6): em(mv, '[data-manivela] .veio')
+    check(parado(mv, 270) == 270, 'seis cliques seguidos: um ciclo e outro em espera', ang(mv))
+    mv.focus('[data-pecas]'); mv.keyboard.press('Enter'); check(parado(mv, 330) == 330, 'Enter: um ciclo', ang(mv))
+    y = mv.evaluate('scrollY'); mv.keyboard.press(' '); check(parado(mv, 390) == 390 and mv.evaluate('scrollY') == y, 'espaço: um ciclo, sem deslocar a página', ang(mv))
+    tc = b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True).new_page(); tc.goto(base + '/pt/'); parado(tc, 30); tc.evaluate("document.querySelector('.mecanismo').scrollIntoView({block: 'center', behavior: 'instant'})")
+    em(tc, '[data-cruz] .marca-roda', True); check(parado(tc, 90) == 90, 'toque no telemóvel: um ciclo', ang(tc)); tc.close()
+    pg.goto(base + '/pt/'); em(pg, '[data-manivela] .veio'); check(ang(pg) == 30, 'movimento reduzido: o ciclo conclui-se sem animação', ang(pg))
     mv.close()
     # Contacto
     for l in site['languages']:
