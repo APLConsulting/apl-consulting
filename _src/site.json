@@ -1,13 +1,63 @@
 {
   "url": "https://apl-consulting.com",
   "email": "contact@apl-consulting.com",
-  "languages": ["fr", "pt", "en"],
-  "locales": { "fr": "fr-FR", "pt": "pt-PT", "en": "en" },
+  "languages": [
+    "fr",
+    "pt",
+    "en"
+  ],
+  "locales": {
+    "fr": "fr-FR",
+    "pt": "pt-PT",
+    "en": "en"
+  },
   "routes": {
-    "home": { "fr": "/", "pt": "/pt/", "en": "/en/" },
-    "projects": { "fr": "/projets/", "pt": "/pt/projetos/", "en": "/en/projects/" },
-    "legal": { "fr": "/mentions-legales/", "pt": "/pt/informacao-legal/", "en": "/en/legal-notice/" },
-    "privacy": { "fr": "/confidentialite/", "pt": "/pt/privacidade/", "en": "/en/privacy/" },
-    "terms": { "fr": "/conditions-utilisation/", "pt": "/pt/termos/", "en": "/en/terms/" }
-  }
+    "home": {
+      "fr": "/",
+      "pt": "/pt/",
+      "en": "/en/"
+    },
+    "projects": {
+      "fr": "/projets/",
+      "pt": "/pt/projetos/",
+      "en": "/en/projects/"
+    },
+    "legal": {
+      "fr": "/mentions-legales/",
+      "pt": "/pt/informacao-legal/",
+      "en": "/en/legal-notice/"
+    },
+    "privacy": {
+      "fr": "/confidentialite/",
+      "pt": "/pt/privacidade/",
+      "en": "/en/privacy/"
+    },
+    "terms": {
+      "fr": "/conditions-utilisation/",
+      "pt": "/pt/termos/",
+      "en": "/en/terms/"
+    }
+  },
+  "forbidden": [
+    "SIRET",
+    "SIREN",
+    "RCS",
+    "capital social",
+    "share capital",
+    "nossos clientes",
+    "nos clients",
+    "our clients",
+    "orçamento",
+    "devis",
+    "tarif",
+    "preços",
+    "pricing",
+    "24/7",
+    "fundada em",
+    "fondée en",
+    "founded in",
+    "nossos serviços",
+    "nos services",
+    "our services"
+  ]
 }

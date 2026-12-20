@@ -45,9 +45,9 @@ for (const p of projects) {
   for (const k of ['title', 'summary', 'context', 'work']) for (const l of site.languages) if (!p[k]?.[l]?.length) e(`falta ${k}.${l}`);
   if (p.result) for (const l of site.languages) if (!p.result[l]?.length) e(`falta result.${l}`);
   if (!/^[a-z0-9-]+$/.test(p.slug ?? '')) e('slug em falta ou inválido');
-  if (!['client', 'application', 'case-study'].includes(p.type)) e('type tem de ser client, application ou case-study');
+  if (!['project', 'application', 'case-study'].includes(p.type)) e('type tem de ser project, application ou case-study');
   if (!p.verified?.by || !p.verified?.date) e('falta verified.by e verified.date (quem confirmou os factos e quando)');
-  if (p.type !== 'application' && p.clientApproval !== true) e('clientApproval tem de ser true para publicar trabalho de cliente');
+  if (p.rightsConfirmed !== true) e('rightsConfirmed tem de ser true (direito de mostrar o projeto, incluindo autorização de terceiros)');
   if (p.link && !p.link.startsWith('https://')) e('link tem de começar por https://');
   if (p.image && !(p.image.src?.startsWith('/assets/') && p.image.width && p.image.height && site.languages.every((l) => p.image.alt?.[l]))) e('image precisa de src em /assets/, width, height e alt nas três línguas');
 }
@@ -58,7 +58,13 @@ if (errors.length) fail(errors);
 // 3. Páginas.
 const version = createHash('sha256').update(readFileSync(join(ROOT, 'assets/site.css'))).update(readFileSync(join(ROOT, 'assets/site.js'))).digest('hex').slice(0, 8);
 const projectPath = (p, l) => `${site.routes.projects[l]}${p.slug}/`;
-const legalPending = Object.entries(legal).filter(([k, v]) => k !== '_ajuda' && v === null).map(([k]) => k);
+// Dados exigidos em cada regime de identificação do editor.
+const legalModes = { identified: ['name', 'address', 'phone', 'hostPhone'], anonymous: ['name', 'hostPhone'] };
+if (legal.mode !== null && !legalModes[legal.mode]) fail(["legal-data.json: mode tem de ser 'identified', 'anonymous' ou null"]);
+const legalPending = ['mode', ...(legalModes[legal.mode] ?? []), 'controller', 'legalBasis', 'retention', 'mailProvider', 'intermediary', 'contentOwner'].filter((k) => legal[k] === null);
+if (legal.mode === 'identified') for (const k of legalModes.identified) if (legal[k] === false) legalPending.push(k);
+if (legal.mode === 'anonymous' && legal.hostInformed !== true) legalPending.push('hostInformed');
+if (legal.controller === false) legalPending.push('controller');
 const files = new Map();
 const fileOf = (path) => `${path.slice(1)}index.html`;
 const context = (lang, path) => ({
@@ -105,6 +111,9 @@ for (const [name, html] of files) {
   if (/\p{Extended_Pictographic}/u.test(html.replace(/[©®]/g, ''))) e('contém emoji');
   if ((html.match(/<h1[ >]/g) ?? []).length !== 1) e('tem de ter um único h1');
   if (/undefined|\[object/.test(html)) e('contém um valor indefinido');
+  // Termos incompatíveis com um site não comercial sem empresa registada (site.json, forbidden).
+  const visible = html.replace(/[’]/g, "'").toLowerCase();
+  for (const w of site.forbidden) if (new RegExp(`(^|[^\\p{L}])${w.toLowerCase().replace(/[/]/g, '\\/')}([^\\p{L}]|$)`, 'u').test(visible)) e(`termo não permitido "${w}"`);
   const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
   for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (href.startsWith('#') && !ids.has(href.slice(1))) e(`âncora inexistente ${href}`);

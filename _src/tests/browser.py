@@ -41,14 +41,14 @@ def build(out, *extra):
 tmp = pathlib.Path(tempfile.mkdtemp())
 tri = lambda s: {'fr': s, 'pt': s, 'en': s}
 fixture = {'published': True, 'slug': 'teste', 'type': 'application', 'year': 2026, 'title': tri('Projeto de teste'), 'summary': tri('Resumo de teste.'),
-           'context': tri('Texto.'), 'work': tri(['Um.', 'Dois.']), 'technologies': ['C#'], 'verified': {'by': 'teste', 'date': '2026-01-01'}}
-for name, change in {'ok': {}, 'rascunho': {'published': False}, 'sem-autorizacao': {'type': 'client'}, 'sem-verificacao': {'verified': None}}.items():
+           'context': tri('Texto.'), 'work': tri(['Um.', 'Dois.']), 'technologies': ['C#'], 'rightsConfirmed': True, 'verified': {'by': 'teste', 'date': '2026-01-01'}}
+for name, change in {'ok': {}, 'rascunho': {'published': False}, 'sem-autorizacao': {'rightsConfirmed': False}, 'sem-verificacao': {'verified': None}}.items():
     d = tmp / f'p-{name}'; d.mkdir(); (d / 'teste.json').write_text(json.dumps({**fixture, **change}))
 code, log = build(tmp / 'site'); check(code == 0, 'gera sem projetos', log)
 check(not (tmp / 'site/projets').exists() and 'projets' not in (tmp / 'site/index.html').read_text(), 'sem projetos não há página nem ligação')
 code, log = build(tmp / 'com', '--projects', str(tmp / 'p-ok')); check(code == 0 and (tmp / 'com/pt/projetos/teste/index.html').exists(), 'projeto completo gera páginas', log)
 code, _ = build(tmp / 'x1', '--projects', str(tmp / 'p-rascunho')); check(code == 0 and not (tmp / 'x1/projets').exists(), 'rascunho não é publicado')
-check(build(tmp / 'x2', '--projects', str(tmp / 'p-sem-autorizacao'))[0] != 0, 'projeto de cliente sem autorização é recusado')
+check(build(tmp / 'x2', '--projects', str(tmp / 'p-sem-autorizacao'))[0] != 0, 'projeto sem direitos confirmados é recusado')
 check(build(tmp / 'x3', '--projects', str(tmp / 'p-sem-verificacao'))[0] != 0, 'projeto sem verificação é recusado')
 
 site = json.loads((ROOT / '_src/site.json').read_text())
@@ -132,11 +132,11 @@ with sync_playwright() as p:
         pg.evaluate("void (navigator.clipboard.writeText = () => Promise.reject(new Error('x')))"); pg.click('#contact [data-copiar]'); pg.wait_for_timeout(50)
         check(pg.evaluate('getSelection().toString().trim()') == EMAIL and norm(pg.inner_text('#contact .estado')) == t['fail'], f'sem permissão, seleciona o endereço ({l})')
         pg.goto(base + R['home'][l]); pg.evaluate("document.querySelectorAll('a[data-mail]').forEach(e => e.addEventListener('click', v => v.preventDefault()))")
-        pg.click('.abertura a[data-mail]'); pg.wait_for_selector('dialog[open]', timeout=3000)
+        pg.click('#contact a[data-mail]'); pg.wait_for_selector('dialog[open]', timeout=3000)
         pg.evaluate("navigator.clipboard.writeText('')"); pg.click('dialog [data-copiar]'); pg.wait_for_function("document.querySelector('dialog .estado').textContent")
         check(pg.evaluate('navigator.clipboard.readText()') == EMAIL, f'copia a partir do diálogo ({l})')
-        pg.keyboard.press('Escape'); check(not pg.evaluate("document.querySelector('dialog').open") and pg.evaluate("document.activeElement.matches('.abertura a[data-mail]')"), f'Escape fecha e devolve o foco ({l})')
-    pg.click('.abertura a[data-mail]'); pg.evaluate("dispatchEvent(new Event('blur'))"); pg.wait_for_timeout(1500); check(not pg.evaluate("document.querySelector('dialog').open"), 'não aparece quando o email abriu')
+        pg.keyboard.press('Escape'); check(not pg.evaluate("document.querySelector('dialog').open") and pg.evaluate("document.activeElement.matches('#contact a[data-mail]')"), f'Escape fecha e devolve o foco ({l})')
+    pg.click('#contact a[data-mail]'); pg.evaluate("dispatchEvent(new Event('blur'))"); pg.wait_for_timeout(1500); check(not pg.evaluate("document.querySelector('dialog').open"), 'não aparece quando o email abriu')
     check(not noise, 'consola sem erros', noise[:5]); check(not external, 'nenhum pedido a terceiros', external); check(not ctx.cookies(), 'nenhum cookie')
     nojs = b.new_context(java_script_enabled=False).new_page(); nojs.goto(base + '/'); check(nojs.is_visible('#contact .endereco') and not nojs.is_visible('#contact [data-copiar]'), 'sem JavaScript o endereço continua visível')
     # Desempenho numa ligação móvel lenta

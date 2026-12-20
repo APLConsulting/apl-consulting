@@ -17,7 +17,7 @@ export function layout(c, page) {
   const home = site.routes.home[lang];
   const isHome = page.id === 'home';
   const anchor = (id) => (isHome ? `#${id}` : `${u(home)}#${id}`);
-  const jsonld = isHome ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'APL Consulting', url: site.url + '/', logo: abs('/logo-apl-branco.png'), email: site.email })}</script>` : '';
+  const jsonld = isHome ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'APL Consulting', url: site.url + '/', inLanguage: Object.values(site.locales) })}</script>` : '';
   return `<!doctype html>
 <html lang="${site.locales[lang]}">
 <head>
@@ -52,7 +52,7 @@ ${alternates}
 <header class="topo wrap">
 <a class="marca" href="${u(home)}" aria-label="${x(t.nav.homeLink)}"><img src="${u('/assets/logo.webp')}" width="148" height="80" alt=""></a>
 <nav class="menu" aria-label="${x(t.nav.label)}">
-<a href="${anchor('services')}">${x(t.nav.services)}</a>
+<a href="${anchor('skills')}">${x(t.nav.skills)}</a>
 ${projects.length ? `<a href="${u(site.routes.projects[lang])}">${x(t.nav.projects)}</a>\n` : ''}<a href="${anchor('about')}">${x(t.nav.about)}</a>
 <a href="${anchor('contact')}">${x(t.nav.contact)}</a>
 </nav>
@@ -66,7 +66,7 @@ ${page.body}
 </main>
 <footer class="escuro">
 <div class="rodape wrap">
-<p>© 2026 APL Consulting</p>
+<p>APL Consulting</p>
 <nav aria-label="${x(t.nav.legalNav)}"><ul>
 ${['legal', 'privacy', 'terms'].map((k) => `<li><a href="${u(site.routes[k][lang])}"${page.id === k ? ' aria-current="page"' : ''}>${x(t[k].title)}</a></li>`).join('\n')}
 </ul></nav>
@@ -103,7 +103,7 @@ ${l.steps.map((s, i) => `<li${auto && i ? ' class="auto"' : ''}>${x(s)}</li>`).j
 <h1>${x(h.h1)}</h1>
 <div class="eixo"><div class="b">
 <p class="lead">${x(h.lead)}</p>
-<div class="acoes"><a class="botao botao-azul" ${mail}>${x(h.write)}</a><a href="#services">${x(h.see)}</a></div>
+<div class="acoes"><a class="botao botao-azul" href="#skills">${x(h.see)}</a></div>
 </div></div>
 </section>
 <section class="percurso wrap" aria-labelledby="percurso">
@@ -112,10 +112,10 @@ ${lane(h.flow.manual, false)}
 ${lane(h.flow.linked, true)}
 </section>
 </div>
-<section class="seccao wrap eixo" id="services">
-<h2 class="a">${x(h.services.title)}</h2>
+<section class="seccao wrap eixo" id="skills">
+<h2 class="a">${x(h.skills.title)}</h2>
 <ul class="lista b">
-${h.services.items.map((s) => `<li><h3>${x(s.title)}</h3><p>${x(s.text)}</p></li>`).join('\n')}
+${h.skills.items.map((s) => `<li><h3>${x(s.title)}</h3><p>${x(s.text)}</p></li>`).join('\n')}
 </ul>
 </section>
 ${projects.length ? `<section class="seccao wrap eixo" id="projects">
@@ -131,7 +131,7 @@ ${projects.length ? `<section class="seccao wrap eixo" id="projects">
 <div class="b" data-contacto>
 <p class="texto">${x(h.contact.text)}</p>
 <span class="endereco">${site.email}</span>
-<div class="acoes"><a class="botao botao-branco" ${mail}>${x(h.write)}</a>${copyButton(t, x, 'botao-linha')}</div>
+<div class="acoes"><a class="botao botao-branco" ${mail}>${x(t.copy.write)}</a>${copyButton(t, x, 'botao-linha')}</div>
 <p class="estado" role="status"></p>
 </div>
 </div></section>`,
@@ -161,7 +161,12 @@ export function textPage(c, id) {
     });
   const applies = ([, v]) => { const m = /^\{(\w+)\}$/.exec(v); return !m || legal[m[1]] !== false; };
   const doc = t[id];
-  const sections = doc.sections.map((s) => ({ ...s, rows: (s.rows ?? []).filter(applies) })).filter((s) => s.text || s.rows.length);
+  // A identificação do editor depende do regime escolhido em legal-data.json.
+  const sections = doc.sections.map((s) => {
+    const m = s.modes?.[legal.mode ?? 'pending'] ?? {};
+    const text = [...(s.text ?? []), ...(m.text ?? [])];
+    return { title: s.title, text: text.length ? text : undefined, rows: [...(s.rows ?? []), ...(m.rows ?? [])].filter(applies) };
+  }).filter((s) => s.text || s.rows.length);
   return {
     title: `${doc.title} | APL Consulting`,
     description: doc.description,
@@ -191,7 +196,7 @@ export function projectPage(c, p) {
   const { t, lang, u } = c;
   const x = (s) => typeset(s, lang);
   const f = t.projects;
-  const rows = [[f.client, p.clientName], [f.year, p.year], [f.technologies, p.technologies?.join(', ')]].filter(([, v]) => v);
+  const rows = [[f.year, p.year], [f.technologies, p.technologies?.join(', ')]].filter(([, v]) => v);
   const parts = ['context', 'work', 'result'].filter((k) => p[k]);
   return {
     title: `${p.title[lang]} | APL Consulting`,

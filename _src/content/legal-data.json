@@ -1,19 +1,15 @@
 {
-  "_ajuda": "null = por confirmar (impede a validação --release). false = não aplicável (a linha não aparece). Texto = valor confirmado. Se o valor mudar com o idioma, usar {\"fr\": \"\", \"pt\": \"\", \"en\": \"\"}.",
-  "editor": null,
-  "form": null,
-  "capital": null,
+  "_ajuda": "null = por confirmar (bloqueia --release). false = não mostrar a linha. mode: 'identified' (publica nome, morada e telefone) ou 'anonymous' (artigo 1-1, II, da LCEN: só o alojamento é obrigatório, name é facultativo). hostInformed só pode ser true se a identidade real tiver sido dada ao GitHub. Textos que mudam com o idioma: {\"fr\": \"\", \"pt\": \"\", \"en\": \"\"}.",
+  "mode": null,
+  "hostInformed": null,
+  "name": null,
   "address": null,
   "phone": null,
-  "registration": null,
-  "vat": null,
-  "director": null,
   "hostPhone": null,
-  "mailProvider": null,
+  "controller": null,
   "legalBasis": null,
   "retention": null,
-  "hostTransfer": null,
+  "mailProvider": null,
   "intermediary": null,
-  "contentOwner": null,
-  "law": null
+  "contentOwner": null
 }

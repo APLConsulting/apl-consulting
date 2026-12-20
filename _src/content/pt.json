@@ -1,54 +1,265 @@
 {
-  "nav": { "label": "Navegação principal", "languages": "Idioma", "skip": "Saltar para o conteúdo", "services": "Serviços", "projects": "Projetos", "about": "Para quem", "contact": "Contacto", "homeLink": "APL Consulting, página inicial", "legalNav": "Informação legal" },
+  "nav": {
+    "label": "Navegação principal",
+    "languages": "Idioma",
+    "skip": "Saltar para o conteúdo",
+    "projects": "Projetos",
+    "about": "Sobre",
+    "contact": "Contacto",
+    "homeLink": "APL Consulting, página inicial",
+    "legalNav": "Informação legal",
+    "skills": "Competências"
+  },
   "home": {
-    "title": "APL Consulting | Sistemas digitais e automação para empresas",
-    "description": "Consultoria técnica, integração de sistemas, desenvolvimento à medida e suporte remoto para empresas, a partir de Provence-Alpes-Côte d'Azur, em França.",
-    "h1": "Ligamos os sistemas da sua empresa e automatizamos o trabalho repetitivo.",
-    "lead": "Consultoria técnica, desenvolvimento à medida e suporte remoto, a partir de Provence-Alpes-Côte d'Azur, em França.",
-    "write": "Escrever email",
-    "see": "Ver os serviços",
+    "title": "APL Consulting | Sistemas digitais e automação",
+    "description": "APL Consulting, projeto independente de software, integração de sistemas e automação, em Provence-Alpes-Côte d'Azur. Apresentação não comercial.",
+    "h1": "Sistemas que comunicam entre si e eliminam o trabalho repetitivo.",
+    "lead": "Desenvolvimento de software, integração de sistemas e automação de processos.",
+    "see": "Ver as competências",
     "flow": {
       "title": "Exemplo: a mesma encomenda, antes e depois",
-      "manual": { "title": "À mão", "text": "Uma pessoa repete os mesmos dados em cada ferramenta.", "steps": ["Ler o email", "Copiar para a folha", "Repetir na gestão", "Avisar o cliente"] },
-      "linked": { "title": "Com integração", "text": "Uma pessoa confirma. O sistema faz os três passos a azul.", "steps": ["Confirmar o pedido", "Folha atualizada", "Gestão atualizada", "Cliente avisado"] }
+      "manual": {
+        "title": "À mão",
+        "text": "Uma pessoa repete os mesmos dados em cada ferramenta.",
+        "steps": [
+          "Ler o email",
+          "Copiar para a folha",
+          "Repetir na gestão",
+          "Avisar o cliente"
+        ]
+      },
+      "linked": {
+        "title": "Com integração",
+        "text": "Uma pessoa confirma. O sistema faz os três passos a azul.",
+        "steps": [
+          "Confirmar o pedido",
+          "Folha atualizada",
+          "Gestão atualizada",
+          "Cliente avisado"
+        ]
+      }
     },
-    "services": {
-      "title": "Serviços",
+    "about": {
+      "title": "Um projeto independente de sistemas digitais e automação.",
+      "text": "A APL Consulting é desenvolvida a partir de Provence-Alpes-Côte d'Azur, em França. Este site apresenta as suas competências, sem finalidade comercial."
+    },
+    "contact": {
+      "title": "Contacto",
+      "text": "Para perguntas sobre o projeto ou sobre este site."
+    },
+    "skills": {
+      "title": "Competências",
       "items": [
-        { "title": "Consultoria técnica", "text": "Analisamos os sistemas que já utiliza, escolhemos consigo as tecnologias adequadas e definimos a arquitetura e o plano de implementação." },
-        { "title": "Implementação", "text": "Desenvolvemos à medida, ligamos sistemas entre si, migramos os dados e formamos as equipas que os vão usar." },
-        { "title": "Suporte remoto", "text": "Resolvemos problemas técnicos à distância e fazemos a manutenção preventiva dos sistemas." }
+        {
+          "title": "Análise e arquitetura",
+          "text": "Estudo de sistemas existentes, escolha de tecnologias e desenho da solução."
+        },
+        {
+          "title": "Desenvolvimento e integração",
+          "text": "Aplicações, ligação entre sistemas, automação de processos e migração de dados."
+        },
+        {
+          "title": "Diagnóstico e manutenção",
+          "text": "Resolução de problemas técnicos à distância e manutenção preventiva."
+        }
       ]
-    },
-    "about": { "title": "Para empresas que usam várias ferramentas que não comunicam entre si.", "text": "O trabalho começa pela análise dos sistemas existentes e vai até à formação das equipas. Trabalhamos em português, francês e inglês." },
-    "contact": { "title": "Fale-nos do seu projeto", "text": "Descreva em poucas linhas o que faz hoje à mão e as ferramentas que utiliza." }
+    }
   },
-  "copy": { "button": "Copiar endereço", "ok": "Endereço copiado.", "fail": "Não foi possível copiar. O endereço ficou selecionado para o copiar manualmente.", "dialogTitle": "O programa de email não abriu?", "dialogText": "Copie o endereço e escreva a partir do seu correio habitual.", "close": "Fechar" },
-  "projects": { "title": "Projetos", "pageTitle": "Projetos | APL Consulting", "description": "Projetos, aplicações e estudos de caso da APL Consulting.", "all": "Todos os projetos", "types": { "client": "Projeto de cliente", "application": "Aplicação", "case-study": "Estudo de caso" }, "context": "Contexto", "work": "Trabalho realizado", "result": "Resultado", "client": "Cliente", "year": "Ano", "technologies": "Tecnologias", "link": "Ver o projeto" },
+  "copy": {
+    "button": "Copiar endereço",
+    "ok": "Endereço copiado.",
+    "fail": "Não foi possível copiar. O endereço ficou selecionado para o copiar manualmente.",
+    "dialogTitle": "O programa de email não abriu?",
+    "dialogText": "Copie o endereço e escreva a partir do seu correio habitual.",
+    "close": "Fechar",
+    "write": "Escrever email"
+  },
+  "projects": {
+    "title": "Projetos",
+    "pageTitle": "Projetos | APL Consulting",
+    "description": "Projetos, aplicações e estudos de caso da APL Consulting.",
+    "all": "Todos os projetos",
+    "types": {
+      "project": "Projeto",
+      "application": "Aplicação",
+      "case-study": "Estudo de caso"
+    },
+    "context": "Contexto",
+    "work": "Trabalho realizado",
+    "result": "Resultado",
+    "year": "Ano",
+    "technologies": "Tecnologias",
+    "link": "Ver o projeto"
+  },
   "pending": "Por confirmar",
   "legal": {
-    "title": "Informação legal", "description": "Identificação do editor e do alojamento do site apl-consulting.com.",
+    "title": "Informação legal",
+    "description": "Identificação do editor e do alojamento do site apl-consulting.com.",
     "sections": [
-      { "title": "Editor do site", "rows": [["Nome ou denominação", "{editor}"], ["Forma jurídica", "{form}"], ["Capital social", "{capital}"], ["Morada", "{address}"], ["Email", "{email}"], ["Telefone", "{phone}"], ["Número de registo", "{registration}"], ["Número de IVA", "{vat}"], ["Responsável pela publicação", "{director}"]] },
-      { "title": "Alojamento", "rows": [["Serviço", "GitHub Pages"], ["Empresa", "GitHub, Inc."], ["Morada", "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos"], ["Telefone", "{hostPhone}"]] }
+      {
+        "title": "Editor do site",
+        "text": [
+          "APL Consulting é o nome de um projeto independente, editado a título não profissional. Não designa uma sociedade constituída.",
+          "O site não vende produtos nem serviços."
+        ],
+        "modes": {
+          "pending": {
+            "rows": [
+              [
+                "Identificação do editor",
+                "{mode}"
+              ]
+            ]
+          },
+          "identified": {
+            "rows": [
+              [
+                "Nome",
+                "{name}"
+              ],
+              [
+                "Morada",
+                "{address}"
+              ],
+              [
+                "Telefone",
+                "{phone}"
+              ],
+              [
+                "Email",
+                "{email}"
+              ],
+              [
+                "Responsável pela publicação",
+                "{name}"
+              ]
+            ]
+          },
+          "anonymous": {
+            "text": [
+              "Nos termos do artigo 1-1, II, da lei francesa n.º 2004-575 de 21 de junho de 2004, o editor não profissional pode publicar apenas os dados do alojamento. Os seus elementos de identificação foram comunicados ao fornecedor de alojamento."
+            ],
+            "rows": [
+              [
+                "Nome",
+                "{name}"
+              ],
+              [
+                "Email",
+                "{email}"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "title": "Alojamento",
+        "rows": [
+          [
+            "Serviço",
+            "GitHub Pages"
+          ],
+          [
+            "Empresa",
+            "GitHub, Inc."
+          ],
+          [
+            "Morada",
+            "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos"
+          ],
+          [
+            "Telefone",
+            "{hostPhone}"
+          ]
+        ]
+      }
     ]
   },
   "privacy": {
-    "title": "Privacidade", "description": "Que dados pessoais são tratados no site apl-consulting.com e como exercer os seus direitos.",
+    "title": "Privacidade",
+    "description": "Que dados pessoais são tratados no site apl-consulting.com e como exercer os seus direitos.",
     "sections": [
-      { "title": "O que este site não faz", "text": ["O site não tem formulários, contas de utilizador, cookies nem ferramentas de análise de audiência."] },
-      { "title": "Quando nos escreve", "text": ["Recebemos o seu endereço de email e as informações que decidir incluir na mensagem. Usamo-los para lhe responder."], "rows": [["Responsável pelo tratamento", "{editor}"], ["Base legal", "{legalBasis}"], ["Prazo de conservação", "{retention}"], ["Fornecedor de email", "{mailProvider}"]] },
-      { "title": "Quando visita o site", "text": ["O site está alojado no GitHub Pages. O GitHub regista o endereço IP dos visitantes por motivos de segurança, como indica na sua [documentação](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). O tratamento desses dados está descrito na [declaração de privacidade do GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)."], "rows": [["Transferência para fora da UE", "{hostTransfer}"], ["Serviço intermédio de rede", "{intermediary}"]] },
-      { "title": "Os seus direitos", "text": ["Pode pedir o acesso, a retificação ou o apagamento dos seus dados, a limitação do tratamento, ou opor-se a ele, escrevendo para {email}.", "Pode também apresentar uma reclamação à autoridade francesa de proteção de dados, a [CNIL](https://www.cnil.fr/)."] }
+      {
+        "title": "O que este site não faz",
+        "text": [
+          "O site não tem formulários, contas de utilizador, cookies nem ferramentas de análise de audiência."
+        ]
+      },
+      {
+        "title": "Quando nos escreve",
+        "text": [
+          "Recebemos o seu endereço de email e as informações que decidir incluir na mensagem. Usamo-los apenas para lhe responder."
+        ],
+        "rows": [
+          [
+            "Responsável pelo tratamento",
+            "{controller}"
+          ],
+          [
+            "Base legal",
+            "{legalBasis}"
+          ],
+          [
+            "Prazo de conservação",
+            "{retention}"
+          ],
+          [
+            "Fornecedor de email",
+            "{mailProvider}"
+          ]
+        ]
+      },
+      {
+        "title": "Quando visita o site",
+        "text": [
+          "O site está alojado no GitHub Pages, serviço da GitHub, Inc., estabelecida nos Estados Unidos. O GitHub regista o endereço IP dos visitantes por motivos de segurança, como indica na sua [documentação](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). O tratamento desses dados está descrito na [declaração de privacidade do GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)."
+        ],
+        "rows": [
+          [
+            "Serviço intermédio de rede",
+            "{intermediary}"
+          ]
+        ]
+      },
+      {
+        "title": "Os seus direitos",
+        "text": [
+          "Pode pedir o acesso, a retificação ou o apagamento dos seus dados, a limitação do tratamento, ou opor-se a ele, escrevendo para {email}.",
+          "Pode também apresentar uma reclamação à autoridade francesa de proteção de dados, a [CNIL](https://www.cnil.fr/)."
+        ]
+      }
     ]
   },
   "terms": {
-    "title": "Termos de utilização", "description": "Condições de utilização do site apl-consulting.com.",
+    "title": "Termos de utilização",
+    "description": "Condições de utilização do site apl-consulting.com.",
     "sections": [
-      { "title": "Finalidade do site", "text": ["Este site apresenta os serviços da APL Consulting. Não permite comprar, encomendar nem criar uma conta.", "As descrições dos serviços são informativas e não constituem uma proposta contratual."] },
-      { "title": "Conteúdos", "rows": [["Titular dos textos, do logótipo e do código", "{contentOwner}"], ["Tipo de letra", "Archivo, sob licença SIL Open Font License 1.1"]] },
-      { "title": "Ligações externas", "text": ["O site contém ligações para páginas de terceiros, que têm as suas próprias condições."] },
-      { "title": "Lei aplicável", "rows": [["Lei aplicável", "{law}"]] }
+      {
+        "title": "Finalidade do site",
+        "text": [
+          "Este site apresenta competências e projetos, sem finalidade comercial. Não permite comprar, encomendar nem criar uma conta.",
+          "Nenhum conteúdo do site constitui uma proposta de prestação de serviços."
+        ]
+      },
+      {
+        "title": "Conteúdos",
+        "rows": [
+          [
+            "Titular dos textos, do logótipo e do código",
+            "{contentOwner}"
+          ],
+          [
+            "Tipo de letra",
+            "Archivo, sob licença SIL Open Font License 1.1"
+          ]
+        ]
+      },
+      {
+        "title": "Ligações externas",
+        "text": [
+          "O site contém ligações para páginas de terceiros, que têm as suas próprias condições."
+        ]
+      }
     ]
   }
 }

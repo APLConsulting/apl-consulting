@@ -21,6 +21,17 @@ Site estático em francês, português e inglês, publicado pelo GitHub Pages a 
 As páginas HTML, `404.html`, `robots.txt` e `sitemap.xml` são geradas. Não as editar à mão.
 O GitHub Pages não publica pastas começadas por `_`, por isso `_src/` não fica no site.
 
+## Enquadramento
+
+A APL Consulting não está registada como empresa. O site é uma apresentação não comercial de competências e projetos:
+não oferece serviços, não procura clientes e não usa dados de registo. A lista `forbidden` em `_src/site.json` faz falhar
+a geração se esses termos voltarem aos textos. Só a alterar depois do registo da atividade.
+
+O editor é identificado em `_src/content/legal-data.json`, segundo o artigo 1-1 da lei n.º 2004-575 (LCEN):
+
+- `identified`: publica nome, morada e telefone.
+- `anonymous`: regime dos editores não profissionais (1-1, II). Basta o alojamento, desde que a identidade real tenha sido comunicada ao GitHub (`hostInformed`). O nome pode ser mostrado por opção.
+
 ## Alterar o site
 
 ```
@@ -38,7 +49,7 @@ Sem projetos publicados não existe página, ligação no menu nem entrada no si
 
 ## Antes de publicar
 
-1. Preencher `_src/content/legal-data.json`. Usar `false` no que não se aplica.
+1. Preencher `_src/content/legal-data.json`. Usar `false` nas linhas a não mostrar.
 2. `node _src/build.mjs --release` não pode dar erros.
 3. `python3 _src/tests/browser.py --axe caminho/axe.min.js` tem de passar.
 4. Confirmar no domínio real o `robots.txt`, o HTML servido e o email, porque pode existir um serviço intermédio que os altere.
