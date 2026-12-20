@@ -65,7 +65,7 @@ if (errors.length) fail(errors);
 const version = createHash('sha256').update(readFileSync(join(ROOT, 'assets/site.css'))).update(readFileSync(join(ROOT, 'assets/site.js'))).update(readFileSync(join(ROOT, 'assets/desenhos.js'))).digest('hex').slice(0, 8);
 const projectPath = (p, l) => `${site.routes.projects[l]}${p.slug}/`;
 // Dados exigidos em cada regime de identificação do editor.
-const legalModes = { identified: ['name', 'address', 'phone', 'hostPhone'], anonymous: ['name', 'hostPhone'] };
+const legalModes = { identified: ['name', 'address', 'phone', 'hostPhone'], anonymous: ['name'] }; // LCEN 1-1, II: só nome e morada do alojamento; o telefone (1-1, I, 4°) só é exigido no regime identified
 if (legal.mode !== null && !legalModes[legal.mode]) fail(["legal-data.json: mode tem de ser 'identified', 'anonymous' ou null"]);
 const legalPending = ['mode', ...(legalModes[legal.mode] ?? []), 'controller', 'legalBasis', 'retention', 'mailProvider', 'intermediary', 'contentOwner'].filter((k) => legal[k] === null);
 // O repositório é público: dados pessoais só com autorização registada.
